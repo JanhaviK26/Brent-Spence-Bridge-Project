@@ -1,0 +1,41 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8
+    container_name: brent-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 34KWIDR
+      MYSQL_DATABASE: brent_db1
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: brent-backend
+    environment:
+      - FLASK_ENV=development
+    ports:
+      - "5001:5001"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data  # Mount local data folder for direct file access
+
+  frontend:
+    build: .
+    container_name: brent-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db_data: 
