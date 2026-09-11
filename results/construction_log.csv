@@ -1,0 +1,8 @@
+date_start,date_end,event,side,channels_affected,confidence,notes
+2016-04-25,2016-06-15,Falsework Removal,both,1-16,approximate,"Read from static chart, not exact project schedule. Buffered window."
+2016-06-25,2016-07-20,Cast Segment M29,both,1-16,approximate,"Read from static chart, not exact project schedule. Buffered window."
+2016-07-10,2016-08-10,Cast Segment M30,both,1-16,approximate,"Read from static chart, not exact project schedule. Buffered window."
+2016-07-25,2016-08-31,Install B30 Stays,both,1-16,approximate,"Read from static chart, not exact project schedule. Buffered window."
+2016-08-20,2016-10-20,Parapet Installation,both,1-16,approximate,"Read from static chart, not exact project schedule. Buffered window."
+2016-08-25,2016-09-30,Overlay Installation Phase 1,both,1-16,approximate,"Read from static chart, not exact project schedule. Buffered window."
+2016-10-01,2016-11-30,Overlay Installation Phase 2,both,1-16,approximate,"Read from static chart, not exact project schedule. Buffered window."
