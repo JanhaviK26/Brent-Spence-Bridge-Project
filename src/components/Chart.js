@@ -38,9 +38,6 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
   const [filteredTemperatureData, setFilteredTemperatureData] = useState({});
   const [selectedPlotType, setSelectedPlotType] = useState('status');
   const [selectedSensors, setSelectedSensors] = useState([]);
-  // const [selectedUnits, setSelectedUnits] = useState('english');
-  // const [correctionFactorK1, setCorrectionFactorK1] = useState('2.2');
-  // const [correctionFactorK2, setCorrectionFactorK2] = useState('2.2');
   const [plotDialogOpen, setPlotDialogOpen] = useState(false);
   const [selectedTab, setSelectedTab] = useState('SS.C');
   const [structureImage, setStructureImage] = useState('/new_bridge_rendering.png'); // Default image
@@ -128,13 +125,11 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
             };
             setStatusData(newStatusData);
             setFilteredStatusData(newStatusData); // Also set filtered data immediately
-            console.log(`Loaded ${newStatusData.timestamps.length} status data points (pier ${pier})`);
           }
 
           if (Array.isArray(plotResponse.data.panel_temp)) {
             setPanelTempData(plotResponse.data.panel_temp);
             setFilteredPanelTemp(plotResponse.data.panel_temp);
-            console.log(`Loaded ${plotResponse.data.panel_temp.length} panel temperature points`);
           }
           
           // Load strain data if available
@@ -150,7 +145,6 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
                 availableStrains.push(strainType);
                 if (!selectedStrain) {
                   setSelectedStrain(strainType);
-                  console.log(`Auto-selected strain ${strainType} with ${newStrainData[strainType].length} data points`);
                 }
               }
             }
@@ -159,7 +153,6 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
             if (availableStrains.length > 0) {
               const strainsToSelect = availableStrains.slice(0, 3); // Select first 3 strain gauges
               setSelectedSensors(strainsToSelect);
-              console.log(`Auto-selected strain sensors: ${strainsToSelect.join(', ')}`);
             }
           }
 
@@ -167,18 +160,12 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
             const newTemperatureData = plotResponse.data.temperatures;
             setTemperatureData(newTemperatureData);
             setFilteredTemperatureData(newTemperatureData);
-            console.log(
-              `Loaded temperature channels: ${
-                Object.keys(newTemperatureData).filter((k) => seriesHasValues(newTemperatureData[k])).length
-              }`
-            );
           }
         } else {
           setError(plotResponse.data.error || `No plot data for pier ${pier}`);
         }
       } catch (err) {
         if (!cancelled) {
-          console.log('No existing data found or error loading data:', err.message);
           setError(`Could not load pier ${pier} plot data: ${err.message}`);
         }
       } finally {
@@ -222,11 +209,9 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
 
   const convertTimestampsToDate = (timestamps) => {
     if (!timestamps || timestamps.length === 0) {
-      console.log('No timestamps provided to convertTimestampsToDate');
       return [];
     }
     
-    console.log('Converting timestamps. First few:', timestamps.slice(0, 3));
     
     const dates = timestamps.map(ts => {
       let timestamp = ts;
@@ -254,7 +239,6 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
 
   // Filter data by date range
   const filterDataByDate = () => {
-    console.log('Filtering data by date range:', { startDate, endDate });
     
     // Reset calibration when filter changes
     setIsStatusCalibrated(false);
@@ -277,7 +261,6 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
     endOfDay.setHours(23, 59, 59, 999);
     const endTimestamp = endOfDay.getTime() / 1000;
     
-    console.log('Date range in timestamps:', { startTimestamp, endTimestamp });
 
     // Filter status data
     const filteredStatus = {
@@ -297,8 +280,6 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
       }
     });
 
-    console.log('Filtered status data:', filteredStatus.timestamps.length, 'points');
-    console.log('Total status data:', statusData.timestamps.length, 'points');
     setFilteredStatusData(filteredStatus);
     setFilteredPanelTemp(filteredPanel);
 
@@ -325,7 +306,6 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
       }
     });
 
-    console.log('Filtered strain data:', Object.keys(filteredStrain).length, 'strain types');
     setFilteredStrainData(filteredStrain);
 
     // Filter temperature data using status timestamps
@@ -1213,73 +1193,20 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
             </Box>
           </Box>
             
-          {/* Units and Configuration — Units / K1 / K2 commented out; keep zero strain */}
-          <Box sx={{ mb: 3 }}>
-            {/*
-            <Typography variant="subtitle1" gutterBottom>
-              Configuration
-            </Typography>
-            */}
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', flexWrap: 'wrap' }}>
-              {/*
-              <FormControl sx={{ minWidth: 120 }}>
-                <InputLabel>Units</InputLabel>
-                <Select
-                  value={selectedUnits}
-                  onChange={(e) => setSelectedUnits(e.target.value)}
-                  label="Units"
-                  size={buttonSize}
-                >
-                  <MenuItem value="english">English</MenuItem>
-                  <MenuItem value="metric">Metric</MenuItem>
-                  <MenuItem value="si">SI</MenuItem>
-                </Select>
-              </FormControl>
-              
-              <FormControl sx={{ minWidth: 200 }}>
-                <InputLabel>Correction Factor K1</InputLabel>
-                <Select
-                  value={correctionFactorK1}
-                  onChange={(e) => setCorrectionFactorK1(e.target.value)}
-                  label="Correction Factor K1"
-                  size={buttonSize}
-                >
-                  <MenuItem value="2.2">2.2</MenuItem>
-                  <MenuItem value="1.8">1.8</MenuItem>
-                  <MenuItem value="2.5">2.5</MenuItem>
-                </Select>
-              </FormControl>
-              
-              <FormControl sx={{ minWidth: 200 }}>
-                <InputLabel>Correction Factor K2</InputLabel>
-                <Select
-                  value={correctionFactorK2}
-                  onChange={(e) => setCorrectionFactorK2(e.target.value)}
-                  label="Correction Factor K2"
-                  size={buttonSize}
-                >
-                  <MenuItem value="2.2">2.2</MenuItem>
-                  <MenuItem value="1.8">1.8</MenuItem>
-                  <MenuItem value="2.5">2.5</MenuItem>
-                </Select>
-              </FormControl>
-              */}
-
-              {/* Strain zeroing toggle */}
-              {selectedPlotType === 'strain' && (
-                <FormControlLabel
-                  control={
-                    <Switch
-                      checked={isStrainCalibrated}
-                      onChange={(e) => setIsStrainCalibrated(e.target.checked)}
-                    />
-                  }
-                  label="Zero strain (subtract first value)"
-                  sx={{ ml: 0 }}
-                />
-              )}
+          {selectedPlotType === 'strain' && (
+            <Box sx={{ mb: 3, display: 'flex', gap: 2, alignItems: 'center', flexWrap: 'wrap' }}>
+              <FormControlLabel
+                control={
+                  <Switch
+                    checked={isStrainCalibrated}
+                    onChange={(e) => setIsStrainCalibrated(e.target.checked)}
+                  />
+                }
+                label="Zero strain (subtract first value)"
+                sx={{ ml: 0 }}
+              />
             </Box>
-          </Box>
+          )}
             
           {/* Plot and Export Buttons */}
           <Box sx={{ mb: 3, textAlign: 'center', display: 'flex', gap: 2, justifyContent: 'center' }}>
@@ -1319,42 +1246,6 @@ const Chart = ({ compact = false, pier = 1, hideTabsAndImage = false, sensorLabe
             </Button>
           </Box>
         </Box>
-
-        {/* Inline plot disabled — chart opens only via Plot button dialog
-        {hideTabsAndImage && (
-          <Box sx={{ mb: 2 }}>
-            {selectedPlotType === 'status' ? (
-              filteredStatusData.timestamps.length > 0 ? (
-                <Plot
-                  data={statusPlotConfig.data}
-                  layout={{ ...statusPlotConfig.layout, width: undefined }}
-                  config={statusPlotConfig.config}
-                  style={{ width: '100%', height: chartHeight }}
-                  useResizeHandler
-                />
-              ) : (
-                <Box sx={{ p: 3, textAlign: 'center', color: 'text.secondary', bgcolor: 'action.hover', borderRadius: 1 }}>
-                  <Typography>{getPlotMessage()}</Typography>
-                </Box>
-              )
-            ) : (
-              hasStrainDataForSelectedSensors ? (
-                <Plot
-                  data={strainPlotConfig.data}
-                  layout={{ ...strainPlotConfig.layout, width: undefined }}
-                  config={strainPlotConfig.config}
-                  style={{ width: '100%', height: chartHeight }}
-                  useResizeHandler
-                />
-              ) : (
-                <Box sx={{ p: 3, textAlign: 'center', color: 'text.secondary', bgcolor: 'action.hover', borderRadius: 1 }}>
-                  <Typography>{getPlotMessage()}</Typography>
-                </Box>
-              )
-            )}
-          </Box>
-        )}
-        */}
 
         {/* Plot Dialog */}
         <Dialog

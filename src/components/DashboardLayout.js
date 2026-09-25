@@ -1,25 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { isInternalPagesHost } from '../utils/internalPages';
 
 const DashboardLayout = () => {
   const [hoveredLink, setHoveredLink] = useState(null);
-  const showInternalPages = isInternalPagesHost();
 
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/about', label: 'About' },
     { to: '/resources', label: 'Resources' },
     { to: '/monitor', label: 'Monitor' },
-    ...(showInternalPages
-      ? [
-          { to: '/mom', label: 'MOM' },
-          { to: '/dataaaa-analysis', label: 'Dataaaa Analysis' },
-          { to: '/b27-regime-adaptation', label: 'B27 Regime 80/20' },
-          { to: '/b27-regime-rolling', label: 'B27 Regime 2mo+15d' },
-          { to: '/triage', label: 'Triage Chat' },
-        ]
-      : []),
     { to: '/contact', label: 'Contact Us'}
   ];
 

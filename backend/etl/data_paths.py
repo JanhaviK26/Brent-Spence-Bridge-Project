@@ -89,7 +89,7 @@ def load_analysis_dataframe(
     if not csv_path:
         if source_id:
             return None, None, None, f'Data file not found for source "{source_id}".'
-        return None, None, None, 'No analysis CSV files found under data/training, train 2, or train 3.'
+        return None, None, None, 'No analysis CSV files found under data/training, train 2, or endpier1.'
 
     df = pd.read_csv(csv_path)
     df.columns = [str(c).strip().lstrip('\ufeff') for c in df.columns]

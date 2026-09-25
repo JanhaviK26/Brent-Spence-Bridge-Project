@@ -86,7 +86,7 @@ const Contact = () => {
               Phone
             </h4>
             <p style={{ color: '#7f8c8d', margin: '0' }}>
-              (513) 556-0000
+              (513) 556-6069
             </p>
           </div>
         </div>

@@ -32,10 +32,6 @@ services:
       - DATA_DIR=/app/data
       - RESULTS_DIR=/app/results
       - PUBLIC_DIR=/app/public
-      # Reach the compose `ollama` service by name (same Docker network).
-      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
-      - OLLAMA_CHAT_MODEL=${OLLAMA_CHAT_MODEL:-llama3.1}
-      - OLLAMA_EMBED_MODEL=${OLLAMA_EMBED_MODEL:-nomic-embed-text}
       - CONTACT_TO_EMAIL=brentspenceucii@gmail.com
       - CONTACT_SMTP_USER=brentspenceucii@gmail.com
       - CONTACT_SMTP_HOST=smtp.gmail.com
@@ -89,28 +85,5 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # Local LLM for triage chat (llama3.1). Pull models once (Docker DNS to
-  # registry.ollama.ai often breaks on this host — use host network + host DNS):
-  #   docker stop brent-ollama
-  #   REG_IP=$(getent ahostsv4 registry.ollama.ai | awk '{print $1; exit}')
-  #   docker run -d --name ollama-pull-tmp --network host --dns 127.0.0.53 \
-  #     --add-host "registry.ollama.ai:$REG_IP" \
-  #     -v brent-spence-project-master_ollama_data:/root/.ollama ollama/ollama:latest
-  #   docker exec ollama-pull-tmp ollama pull nomic-embed-text
-  #   docker exec ollama-pull-tmp ollama pull llama3.1
-  #   docker rm -f ollama-pull-tmp && docker start brent-ollama
-  ollama:
-    image: ollama/ollama:latest
-    container_name: brent-ollama
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama_data:/root/.ollama
-    restart: unless-stopped
-    dns:
-      - 8.8.8.8
-      - 1.1.1.1
-
 volumes:
   db_data_80:
-  ollama_data:

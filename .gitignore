@@ -52,3 +52,10 @@ dist/
 *.tmp
 *.temp
 uploads/
+
+# Local-only internal analysis pages (kept on workstation; not published)
+src/components/MOM.js
+src/components/DataaaaAnalysis.js
+src/components/B27RegimeAdaptation.js
+src/components/B27RegimeRolling.js
+src/utils/internalPages.js
