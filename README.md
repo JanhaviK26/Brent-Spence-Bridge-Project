@@ -37,11 +37,6 @@ Latest JSON: `results/shm_latest.json`. MLflow (if installed) writes `mlruns/`.
 | 7 Eng | `tests/`, GitHub Actions, FastAPI, ONNX/joblib export |
 | 8 Portfolio | This README + Results page |
 
-## Résumé bullets
-
-- Built a Grant/Ironton SHM pipeline with train-only scaling, temperature compensation, and gap-aware windows.
-- Compared six statistical baselines and five deep sequence models on event F1, detection delay, and false alarms per month using synthetic injections plus construction-log events.
-- Served results through FastAPI and a single-page experiment dashboard; CI runs metric and ONNX-export tests.
 
 ## Tests
 
