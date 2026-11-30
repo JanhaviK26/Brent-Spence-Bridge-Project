@@ -57,6 +57,11 @@ thesis_rag/__pycache__/
 # Generated analysis artifacts (too large for GitHub)
 results/b27_jobs/
 results/b27_artifacts/
+results/shm_runs/
+results/shm_latest.json
+thesis_rag/agent/run_log.jsonl
+thesis_rag/eval/results/
+thesis_rag/storage/experiments/
 results/b27_lstm_graphs/
 results/b27_lstm_graphs_48/
 results/b27_lstm_graphs_events/
