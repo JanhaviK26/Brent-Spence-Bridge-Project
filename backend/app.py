@@ -30,14 +30,24 @@ from sklearn.preprocessing import MinMaxScaler
 from model.ml import train_and_predict
 from model.autoencoder import StrainAutoencoder, ff_feature_dim, set_seed, ff_align_to_block_ends
 from model.lstm_autoencoder import LSTM_SEQUENCE_OVERLAP, StrainLSTMAutoencoder, lstm_pick_window_end_values, lstm_window_end_indices
-from analysis.b27_regime_service import list_b27_strain_sensors, run_b27_regime_adaptation
-from analysis.b27_regime_jobs import get_regime_job, start_regime_job
-from analysis.b27_regime_rolling_jobs import (
-    RollingJobBusy,
-    get_rolling_regime_job,
-    start_rolling_regime_job,
-)
-from analysis.b27_regime_rolling_service import run_b27_regime_rolling
+try:
+    from analysis.b27_regime_service import list_b27_strain_sensors, run_b27_regime_adaptation
+    from analysis.b27_regime_jobs import get_regime_job, start_regime_job
+    from analysis.b27_regime_rolling_jobs import (
+        RollingJobBusy,
+        get_rolling_regime_job,
+        start_rolling_regime_job,
+    )
+    from analysis.b27_regime_rolling_service import run_b27_regime_rolling
+except ImportError:
+    list_b27_strain_sensors = None
+    run_b27_regime_adaptation = None
+    get_regime_job = None
+    start_regime_job = None
+    RollingJobBusy = Exception
+    get_rolling_regime_job = None
+    start_rolling_regime_job = None
+    run_b27_regime_rolling = None
 
 # Set random seed for reproducibility
 RANDOM_SEED = 42
@@ -45,6 +55,12 @@ set_seed(RANDOM_SEED)
 
 app = Flask(__name__)
 CORS(app)
+
+
+@app.before_request
+def _hide_regime_when_missing():
+    if list_b27_strain_sensors is None and request.path.startswith('/b27-regime'):
+        return jsonify({'error': 'Regime analysis is not part of this deployment.'}), 404
 
 try:
     from triage.agent import ensure_retriever_server

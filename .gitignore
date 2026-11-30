@@ -68,6 +68,27 @@ results/b27_lstm_graphs_events/
 results/b27_lstm_graphs_15sigma_events/
 results/b27_no_holdout_5sigma/
 
+# Kept on this machine, not published
+/Dockerfile
+/shm/models/baselines.py
+/shm/models/multi_sensor.py
+/shm/models/__init__.py
+/shm/pipeline.py
+/shm/tune.py
+/shm/interpret.py
+/shm/serving/api.py
+/backend/analysis/regime_adaptation.py
+/backend/analysis/b27_regime_service.py
+/backend/analysis/b27_regime_jobs.py
+/backend/analysis/b27_regime_rolling_service.py
+/backend/analysis/b27_regime_rolling_jobs.py
+/src/components/B27RegimeAdaptation.js
+/src/components/B27RegimeRolling.js
+/src/components/Results.js
+/scripts/compare_threshold_methods.py
+/scripts/export_b27_rolling_lstm_graphs.py
+/scripts/plot_b27_lstm_pearson_heatmap.py
+
 # Temporary files
 *.tmp
 *.temp

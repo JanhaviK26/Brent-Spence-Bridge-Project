@@ -1,11 +1,11 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from shm.eval.metrics import score_detections
 from shm.eval.inject import inject_events
 from shm.data.gaps import split_windows
 from shm.data.features import add_time_features
-from shm.models.baselines import zscore
 
 
 def test_event_f1_perfect():
@@ -41,9 +41,10 @@ def test_time_features_range():
 
 
 def test_zscore_flags_outlier():
+    baselines = pytest.importorskip("shm.models.baselines")
     y = np.zeros(80)
     y[75] = 50
-    flags = zscore(y, train_n=60, k=8)
+    flags = baselines.zscore(y, train_n=60, k=8)
     assert flags[75]
 
 

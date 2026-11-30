@@ -15,7 +15,7 @@ const DashboardLayout = () => {
       </Link>
       <nav>
         <Link
-          to="/results"
+          to="/data-analysis"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           style={{
@@ -23,7 +23,7 @@ const DashboardLayout = () => {
             color: hovered ? '#FFD700' : 'white',
           }}
         >
-          Results
+          Data Analysis
         </Link>
       </nav>
     </div>
