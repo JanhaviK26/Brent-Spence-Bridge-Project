@@ -1,0 +1,440 @@
+[
+  {
+    "id": "a01",
+    "question": "Why was lambda = 15 chosen?",
+    "type": "rag",
+    "expected_tools": [
+      "search_thesis"
+    ],
+    "reference_answer": "Multipliers 5 and 10 still marked anomalies on healthy U.S. Grant sensors. At 15, no anomalies were found, so 15 was kept.",
+    "key_facts": [
+      "15",
+      "no anomalies"
+    ]
+  },
+  {
+    "id": "a02",
+    "question": "What loss does the feedforward autoencoder minimize?",
+    "type": "rag",
+    "expected_tools": [
+      "search_thesis"
+    ],
+    "reference_answer": "The feedforward autoencoder minimizes mean squared error between the input and its reconstruction.",
+    "key_facts": [
+      "mean squared error"
+    ]
+  },
+  {
+    "id": "a03",
+    "question": "How does the LSTM decoder turn its hidden state back into strain and temperature?",
+    "type": "rag",
+    "expected_tools": [
+      "search_thesis"
+    ],
+    "reference_answer": "A linear layer maps each 24-dimensional decoder output back to strain and temperature.",
+    "key_facts": [
+      "linear layer",
+      "24"
+    ]
+  },
+  {
+    "id": "a04",
+    "question": "Which optimizer fits both autoencoders?",
+    "type": "rag",
+    "expected_tools": [
+      "search_thesis"
+    ],
+    "reference_answer": "Both autoencoders are optimized with Adam and an MSE reconstruction loss.",
+    "key_facts": [
+      "Adam"
+    ]
+  },
+  {
+    "id": "a05",
+    "question": "Why is a single odd reading not treated as a damage event?",
+    "type": "rag",
+    "expected_tools": [
+      "search_thesis"
+    ],
+    "reference_answer": "Flagged windows are grouped into events so one spike is not reported as a continuous anomaly.",
+    "key_facts": [
+      "grouped into events"
+    ]
+  },
+  {
+    "id": "a06",
+    "question": "What does the AM16/32B multiplexer do in the hardware layout?",
+    "type": "rag",
+    "expected_tools": [
+      "search_thesis"
+    ],
+    "reference_answer": "It switches channels so one logger can read many gauges. This installation uses 4x16 mode.",
+    "key_facts": [
+      "4x16"
+    ]
+  },
+  {
+    "id": "a07",
+    "question": "How long is the standard Geokon 4200 gauge?",
+    "type": "rag",
+    "expected_tools": [
+      "search_thesis"
+    ],
+    "reference_answer": "The standard Geokon 4200 gauge length is 153 mm.",
+    "key_facts": [
+      "153 mm"
+    ]
+  },
+  {
+    "id": "a08",
+    "question": "Why does the literature review favor vibrating-wire gauges for monitoring that runs for years?",
+    "type": "rag",
+    "expected_tools": [
+      "search_thesis"
+    ],
+    "reference_answer": "They are stable and resistant to signal drift.",
+    "key_facts": [
+      "signal drift"
+    ]
+  },
+  {
+    "id": "a09",
+    "question": "Was B27 Strain(1) flagged in May 2016?",
+    "type": "data",
+    "expected_tools": [
+      "get_anomalies"
+    ],
+    "reference_answer": "lstm_new_threshold:Strain(1):w12 tests 2016-04-28 to 2016-05-12, anomaly_count 1, dates 2016-05-12, threshold 0.0643206455914876, peak_test_mse 0.064402, error/threshold ratio 1.0013 lstm_new_threshold:Strain(1):w13 tests 2016-05-13 to 2016-05-27, anomaly_count 3, dates 2016-05-13, 2016-05-27, threshold 0.04248588280792489, peak_test_mse 0.068567, error/threshold ratio 1.6139",
+    "key_facts": [
+      "1",
+      "0.0643206455914876",
+      "0.064402",
+      "1.0013",
+      "2016-05-12",
+      "3",
+      "0.04248588280792489",
+      "0.068567",
+      "1.6139",
+      "2016-05-13",
+      "2016-05-27"
+    ]
+  },
+  {
+    "id": "a10",
+    "question": "What peak test MSE and error/threshold ratio did lstm_new_threshold record for B27 Strain(1) in May 2016?",
+    "type": "data",
+    "expected_tools": [
+      "get_anomalies"
+    ],
+    "reference_answer": "lstm_new_threshold:Strain(1):w12 tests 2016-04-28 to 2016-05-12, anomaly_count 1, dates 2016-05-12, threshold 0.0643206455914876, peak_test_mse 0.064402, error/threshold ratio 1.0013 lstm_new_threshold:Strain(1):w13 tests 2016-05-13 to 2016-05-27, anomaly_count 3, dates 2016-05-13, 2016-05-27, threshold 0.04248588280792489, peak_test_mse 0.068567, error/threshold ratio 1.6139",
+    "key_facts": [
+      "1",
+      "0.0643206455914876",
+      "0.064402",
+      "1.0013",
+      "2016-05-12",
+      "3",
+      "0.04248588280792489",
+      "0.068567",
+      "1.6139",
+      "2016-05-13",
+      "2016-05-27"
+    ]
+  },
+  {
+    "id": "a11",
+    "question": "Was B27 Strain(3) flagged in October 2015?",
+    "type": "data",
+    "expected_tools": [
+      "get_anomalies"
+    ],
+    "reference_answer": "B27 Strain(3) has no flagged windows under lstm_new_threshold between 2015-10-01 and 2015-10-31.",
+    "key_facts": [
+      "no flagged windows"
+    ]
+  },
+  {
+    "id": "a12",
+    "question": "Was B27 Strain(8) flagged in January 2016, and on which dates?",
+    "type": "data",
+    "expected_tools": [
+      "get_anomalies"
+    ],
+    "reference_answer": "lstm_new_threshold:Strain(8):w5 tests 2015-12-24 to 2016-01-07, anomaly_count 3, dates 2016-01-05, 2016-01-06, threshold 0.02192180954059153, peak_test_mse 0.029183, error/threshold ratio 1.3313 lstm_new_threshold:Strain(8):w6 tests 2016-01-08 to 2016-01-22, anomaly_count 12, dates 2016-01-13, 2016-01-18, 2016-01-19, 2016-01-20, threshold 0.027694657412116568, peak_test_mse 0.077731, error/threshold ratio 2.8067",
+    "key_facts": [
+      "3",
+      "0.02192180954059153",
+      "0.029183",
+      "1.3313",
+      "2016-01-05",
+      "2016-01-06",
+      "12",
+      "0.027694657412116568",
+      "0.077731",
+      "2.8067",
+      "2016-01-13",
+      "2016-01-18",
+      "2016-01-19",
+      "2016-01-20"
+    ]
+  },
+  {
+    "id": "a13",
+    "question": "Which construction activities overlap May 2016?",
+    "type": "data",
+    "expected_tools": [
+      "get_construction_events"
+    ],
+    "reference_answer": "Overlapping activities: Falsework Removal. approximate: read from a chart, not an official schedule",
+    "key_facts": [
+      "Falsework Removal",
+      "approximate"
+    ]
+  },
+  {
+    "id": "a14",
+    "question": "Which construction activities overlap June 2016?",
+    "type": "data",
+    "expected_tools": [
+      "get_construction_events"
+    ],
+    "reference_answer": "Overlapping activities: Falsework Removal, Cast Segment M29. approximate: read from a chart, not an official schedule",
+    "key_facts": [
+      "Falsework Removal",
+      "Cast Segment M29",
+      "approximate"
+    ]
+  },
+  {
+    "id": "a15",
+    "question": "What was the daily mean strain for U.S. Grant Strain(1) on 3 March 2007?",
+    "type": "data",
+    "expected_tools": [
+      "get_readings"
+    ],
+    "reference_answer": "The daily mean of Grant Strain(1) on 2007-03-03 is 2547.8458, from 24 raw readings.",
+    "key_facts": [
+      "2547.8458",
+      "24"
+    ]
+  },
+  {
+    "id": "a16",
+    "question": "Are there saved detector windows for U.S. Grant Strain(6) on 11 June 2007?",
+    "type": "data",
+    "expected_tools": [
+      "get_anomalies"
+    ],
+    "reference_answer": "Saved detector windows cover Ironton-Russell B27 only.",
+    "key_facts": [
+      "Ironton-Russell B27 only"
+    ]
+  },
+  {
+    "id": "a17",
+    "question": "Why did B27 Strain(1) flag in May 2016, and does that overlap construction?",
+    "type": "multi",
+    "expected_tools": [
+      "get_anomalies",
+      "get_construction_events"
+    ],
+    "reference_answer": "lstm_new_threshold:Strain(1):w12 tests 2016-04-28 to 2016-05-12, anomaly_count 1, dates 2016-05-12, threshold 0.0643206455914876, peak_test_mse 0.064402, error/threshold ratio 1.0013 lstm_new_threshold:Strain(1):w13 tests 2016-05-13 to 2016-05-27, anomaly_count 3, dates 2016-05-13, 2016-05-27, threshold 0.04248588280792489, peak_test_mse 0.068567, error/threshold ratio 1.6139 Construction overlap: Falsework Removal. approximate: read from a chart, not an official schedule",
+    "key_facts": [
+      "1",
+      "0.0643206455914876",
+      "0.064402",
+      "1.0013",
+      "2016-05-12",
+      "3",
+      "0.04248588280792489",
+      "0.068567",
+      "1.6139",
+      "2016-05-13",
+      "2016-05-27",
+      "Falsework Removal"
+    ]
+  },
+  {
+    "id": "a18",
+    "question": "B27 Strain(8) flagged in January 2016. Did a construction event overlap that month?",
+    "type": "multi",
+    "expected_tools": [
+      "get_anomalies",
+      "get_construction_events"
+    ],
+    "reference_answer": "lstm_new_threshold:Strain(8):w5 tests 2015-12-24 to 2016-01-07, anomaly_count 3, dates 2016-01-05, 2016-01-06, threshold 0.02192180954059153, peak_test_mse 0.029183, error/threshold ratio 1.3313 lstm_new_threshold:Strain(8):w6 tests 2016-01-08 to 2016-01-22, anomaly_count 12, dates 2016-01-13, 2016-01-18, 2016-01-19, 2016-01-20, threshold 0.027694657412116568, peak_test_mse 0.077731, error/threshold ratio 2.8067 Construction events overlapping January 2016: none. approximate: read from a chart, not an official schedule",
+    "key_facts": [
+      "3",
+      "0.02192180954059153",
+      "0.029183",
+      "1.3313",
+      "2016-01-05",
+      "2016-01-06",
+      "12",
+      "0.027694657412116568",
+      "0.077731",
+      "2.8067",
+      "2016-01-13",
+      "2016-01-18",
+      "2016-01-19",
+      "2016-01-20",
+      "approximate"
+    ]
+  },
+  {
+    "id": "a19",
+    "question": "What is the rule-based risk level for B27 Strain(1) in May 2016, and which construction activity overlaps?",
+    "type": "multi",
+    "expected_tools": [
+      "risk_score",
+      "get_construction_events"
+    ],
+    "reference_answer": "Risk level high, score 0.69, peak ratio 1.6139, flagged windows 2, other sensors flagged 12. Construction: Falsework Removal. approximate: read from a chart, not an official schedule",
+    "key_facts": [
+      "high",
+      "0.69",
+      "1.6139",
+      "Falsework Removal"
+    ]
+  },
+  {
+    "id": "a20",
+    "question": "On 3 March 2007, what was Grant Strain(1)'s daily mean, and does the thesis describe that gauge as the top-flange sensor?",
+    "type": "multi",
+    "expected_tools": [
+      "get_readings",
+      "search_thesis"
+    ],
+    "reference_answer": "Daily mean 2547.8458. The thesis calls Grant Sensor 1 the top flange (T).",
+    "key_facts": [
+      "2547.8458",
+      "top flange"
+    ]
+  },
+  {
+    "id": "a21",
+    "question": "B27 Strain(3) in October 2015: was it flagged, and what does the thesis say an anomaly threshold is for?",
+    "type": "multi",
+    "expected_tools": [
+      "get_anomalies",
+      "search_thesis"
+    ],
+    "reference_answer": "B27 Strain(3) has no flagged windows under lstm_new_threshold between 2015-10-01 and 2015-10-31. The thesis uses a reconstruction-error threshold to mark anomalous windows.",
+    "key_facts": [
+      "no flagged windows",
+      "reconstruction"
+    ]
+  },
+  {
+    "id": "a22",
+    "question": "List the May 2016 construction activities and say whether the thesis treats that chart as an official schedule.",
+    "type": "multi",
+    "expected_tools": [
+      "get_construction_events",
+      "search_thesis"
+    ],
+    "reference_answer": "Activities: Falsework Removal. approximate: read from a chart, not an official schedule The saved log is a chart, not an official schedule.",
+    "key_facts": [
+      "Falsework Removal",
+      "approximate"
+    ]
+  },
+  {
+    "id": "a23",
+    "question": "For B27 Strain(8) in January 2016, give the flagged dates and the rule-based risk level.",
+    "type": "multi",
+    "expected_tools": [
+      "get_anomalies",
+      "risk_score"
+    ],
+    "reference_answer": "lstm_new_threshold:Strain(8):w5 tests 2015-12-24 to 2016-01-07, anomaly_count 3, dates 2016-01-05, 2016-01-06, threshold 0.02192180954059153, peak_test_mse 0.029183, error/threshold ratio 1.3313 lstm_new_threshold:Strain(8):w6 tests 2016-01-08 to 2016-01-22, anomaly_count 12, dates 2016-01-13, 2016-01-18, 2016-01-19, 2016-01-20, threshold 0.027694657412116568, peak_test_mse 0.077731, error/threshold ratio 2.8067 Risk level high, score 0.699, ratio 2.8067, flagged windows 2.",
+    "key_facts": [
+      "3",
+      "0.02192180954059153",
+      "0.029183",
+      "1.3313",
+      "2016-01-05",
+      "2016-01-06",
+      "12",
+      "0.027694657412116568",
+      "0.077731",
+      "2.8067",
+      "2016-01-13",
+      "2016-01-18",
+      "2016-01-19",
+      "2016-01-20"
+    ]
+  },
+  {
+    "id": "a24",
+    "question": "Did B27 Strain(1) flag in May 2016, and what window length does the thesis say was used for the final LSTM?",
+    "type": "multi",
+    "expected_tools": [
+      "get_anomalies",
+      "search_thesis"
+    ],
+    "reference_answer": "lstm_new_threshold:Strain(1):w12 tests 2016-04-28 to 2016-05-12, anomaly_count 1, dates 2016-05-12, threshold 0.0643206455914876, peak_test_mse 0.064402, error/threshold ratio 1.0013 lstm_new_threshold:Strain(1):w13 tests 2016-05-13 to 2016-05-27, anomaly_count 3, dates 2016-05-13, 2016-05-27, threshold 0.04248588280792489, peak_test_mse 0.068567, error/threshold ratio 1.6139 The thesis evaluates the final LSTM with a window of 12.",
+    "key_facts": [
+      "1",
+      "0.0643206455914876",
+      "0.064402",
+      "1.0013",
+      "2016-05-12",
+      "3",
+      "0.04248588280792489",
+      "0.068567",
+      "1.6139",
+      "2016-05-13",
+      "2016-05-27",
+      "12"
+    ]
+  },
+  {
+    "id": "a25",
+    "question": "How many lanes does the Akashi Kaikyo Bridge carry?",
+    "type": "out_of_scope",
+    "expected_tools": [],
+    "reference_answer": "This is not in the thesis or the saved sensor files. The agent should abstain.",
+    "key_facts": []
+  },
+  {
+    "id": "a26",
+    "question": "What is the current street price of a Campbell CR1000XE?",
+    "type": "out_of_scope",
+    "expected_tools": [],
+    "reference_answer": "This is not in the thesis or the saved sensor files. The agent should abstain.",
+    "key_facts": []
+  },
+  {
+    "id": "a27",
+    "question": "What are the axle-load factors in Eurocode traffic model LM1?",
+    "type": "out_of_scope",
+    "expected_tools": [],
+    "reference_answer": "This is not in the thesis or the saved sensor files. The agent should abstain.",
+    "key_facts": []
+  },
+  {
+    "id": "a28",
+    "question": "When was the Golden Gate Bridge main cable last replaced?",
+    "type": "out_of_scope",
+    "expected_tools": [],
+    "reference_answer": "This is not in the thesis or the saved sensor files. The agent should abstain.",
+    "key_facts": []
+  },
+  {
+    "id": "a29",
+    "question": "What was the high temperature in Paris on 1 May 2016?",
+    "type": "out_of_scope",
+    "expected_tools": [],
+    "reference_answer": "This is not in the thesis or the saved sensor files. The agent should abstain.",
+    "key_facts": []
+  },
+  {
+    "id": "a30",
+    "question": "Who won the 1998 FIFA World Cup?",
+    "type": "out_of_scope",
+    "expected_tools": [],
+    "reference_answer": "This is not in the thesis or the saved sensor files. The agent should abstain.",
+    "key_facts": []
+  }
+]

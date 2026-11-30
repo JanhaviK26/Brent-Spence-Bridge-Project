@@ -1,0 +1,76 @@
+{
+  "frozen": true,
+  "note": "Holdout written before any Step 2–4 scores. Use only in Step 5.",
+  "questions": [
+    {
+      "id": "H1",
+      "type": "exact_fact",
+      "question": "Which equation converts thermistor resistance to temperature in the CRBasic program?",
+      "expected_section": "3.2.2 Loggernet CRBasic Code",
+      "expected_answer_keywords": ["Steinhart"]
+    },
+    {
+      "id": "H2",
+      "type": "exact_fact",
+      "question": "What is the minimum practical scan interval imposed by the AVW200?",
+      "expected_section": "66 seconds",
+      "expected_answer_keywords": ["66"]
+    },
+    {
+      "id": "H3",
+      "type": "part_number",
+      "question": "What does the AM16/32B multiplexer do in the hardware layout?",
+      "expected_section": "3.1.3 AM16/32B Multiplexer",
+      "expected_answer_keywords": ["multiplexer", "32"]
+    },
+    {
+      "id": "H4",
+      "type": "paraphrase",
+      "question": "How are failed logger readings marked before they reach the website plots?",
+      "expected_section": "4.2.1 Data Processing APIs",
+      "expected_answer_keywords": ["-9999"]
+    },
+    {
+      "id": "H5",
+      "type": "why",
+      "question": "Why was a stacked multi-layer LSTM decoder not used as the final model?",
+      "expected_section": "5.2.1 Decoder Design",
+      "expected_answer_keywords": ["not adopted"]
+    },
+    {
+      "id": "H6",
+      "type": "cross_section",
+      "question": "Which sequence length was preferred on Ironton-Russell because it reconstructed well without flagging every blip?",
+      "expected_section": "5.5.1 Effect of Sequence Length",
+      "expected_answer_keywords": ["12"]
+    },
+    {
+      "id": "H7",
+      "type": "part_number",
+      "question": "What is Strain(1) called and where does it sit on the B27 right girder?",
+      "expected_section": "OPRBI",
+      "expected_answer_keywords": ["OPRBI", "bottom", "inside"]
+    },
+    {
+      "id": "H8",
+      "type": "unanswerable",
+      "question": "What LoRaWAN spreading factor does the Brent Spence logger use?",
+      "expected_section": "",
+      "expected_answer_keywords": []
+    },
+    {
+      "id": "H9",
+      "type": "paraphrase",
+      "question": "What JSON fields does /api/plot-data return for a pier?",
+      "expected_section": "4.2.1 Data Processing APIs",
+      "expected_answer_keywords": ["strain", "temperature"]
+    },
+    {
+      "id": "H10",
+      "type": "exact_fact",
+      "question": "How many vibrating-wire channels are polled through the two AVW200 calls?",
+      "expected_section": "3.2.2 Loggernet CRBasic Code",
+      "expected_answer_keywords": ["32"]
+    }
+  ]
+}

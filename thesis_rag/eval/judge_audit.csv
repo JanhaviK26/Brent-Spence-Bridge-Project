@@ -1,0 +1,16 @@
+question_id,metric,judge_label,human_label
+q38,relevance,3,5
+q42,correctness,partial,correct
+q05,correctness,correct,partial
+q26,correctness,wrong,wrong
+q51,relevance,3,3
+q49,correctness,wrong,wrong
+q40,relevance,3,5
+q30,correctness,wrong,wrong
+q48,correctness,partial,wrong
+q36,correctness,correct,correct
+q21,relevance,3,5
+q51,correctness,partial,wrong
+q14,correctness,correct,correct
+q28,faithfulness,supported,supported
+q10,correctness,partial,wrong

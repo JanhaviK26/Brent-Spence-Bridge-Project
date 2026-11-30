@@ -1,0 +1,14 @@
+{
+  "experiment": "shm-grant-ironton",
+  "params": {
+    "site": "grant",
+    "sensor": "Strain(5)",
+    "k": 8.0,
+    "include_deep": true
+  },
+  "metrics": {
+    "zscore_f1": 0.26666666666666666,
+    "iforest_f1": 0.0
+  },
+  "finished_at": "2026-10-31T22:41:30.171203+00:00"
+}

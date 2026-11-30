@@ -1,0 +1,10 @@
+Does the candidate answer address the question that was asked? Ignore whether it is factually right.
+
+Question:
+{question}
+
+Candidate answer:
+{answer}
+
+Score 1 (off topic) to 5 (answers the question directly).
+Reply with JSON only: {{"score": 3}}

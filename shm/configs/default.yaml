@@ -1,0 +1,48 @@
+site: grant
+sensor: Strain(5)
+gap_hours: 2.0
+train_fraction: 0.7
+train_days: 49
+hold_days: 11
+test_days: 15
+slide_days: 15
+sequence_length: 12
+stride: 2
+seeds: [0, 1, 2, 3, 4]
+sigma: 8.0
+optuna_trials: 8
+mlflow_uri: mlruns
+experiment_name: shm-grant-ironton
+
+# Grant = U.S. Grant Bridge Mar–Jun 2007 (dataaaa1).
+# Ironton = Ironton-Russell B27 construction 2015–16 (MUX B27.csv).
+# ironton_pier2 = IrontonNew_Pier2 KP/VW file (not the thesis B27 log).
+datasets:
+  grant:
+    label: U.S. Grant Bridge (Mar–Jun 2007)
+    path: data/endpier1/dataaaa1.csv
+    format: legacy
+  ironton:
+    label: Ironton-Russell B27 (2015–16 construction)
+    path: data/training/B27.csv
+    format: mux
+  ironton_pier2:
+    label: Ironton Pier 2 (IrontonNew_Pier2)
+    path: data/endpier1/IrontonNew_Pier2.csv
+    format: ironton
+
+construction_log: results/construction_log.csv
+grant_real_event_sensor: Strain(5)
+grant_du_event:
+  start: "2007-06-11"
+  end: "2007-06-23"
+  name: DU gauge dropout
+healthy_grant_sensors:
+  - Strain(1)
+  - Strain(2)
+  - Strain(6)
+
+injection:
+  amplitudes_sigma: [2, 4, 8, 12]
+  duration_points: 48
+  n_events: 4

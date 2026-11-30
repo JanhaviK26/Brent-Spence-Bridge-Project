@@ -1,0 +1,14 @@
+Split the candidate answer into short factual claims. For each claim, decide whether the retrieved passages support it. A claim with no support in the passages is not supported. Do not use outside knowledge.
+
+Question:
+{question}
+
+Passages:
+{passages}
+
+Candidate answer:
+{answer}
+
+Reply with JSON only:
+{{"claims": [{{"claim": "...", "supported": true}}]}}
+Use supported true or false. If the answer has no factual claim, return an empty list.

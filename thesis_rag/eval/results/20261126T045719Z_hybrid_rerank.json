@@ -1,0 +1,2832 @@
+{
+  "created_at": "20261126T045719Z",
+  "retriever": "hybrid_rerank",
+  "k": 5,
+  "rrf_k": 60,
+  "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "generator": null,
+  "judge": null,
+  "summary": {
+    "n": 52,
+    "recall@1": 0.75,
+    "recall@3": 0.8846153846153846,
+    "recall@5": 0.9615384615384616,
+    "mrr": 0.8304487179487179,
+    "context_precision@5": 0.3576923076923077,
+    "retrieval_s_p50": 0.028064041995094158,
+    "retrieval_s_p95": 0.030962333255592965,
+    "rerank_s_p50": 0.1424381250035367,
+    "rerank_s_p95": 0.21749968530202746
+  },
+  "paraphrase_robustness": null,
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What is the CR1000XE and what role does it play in the local data acquisition system?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 2,
+          "parent_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518",
+          "child_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.1 CR1000XE Datalogger"
+        },
+        {
+          "rank": 3,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1",
+          "child_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.2 Loggernet CRBasic Code"
+        },
+        {
+          "rank": 5,
+          "parent_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8",
+          "child_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8:1",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.1 Datalogger-AVW200-Muliplexer-Sensor Connections"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 2,
+      "metrics": {
+        "first_hit_rank": 2,
+        "mrr": 0.5,
+        "context_precision@5": 1.0,
+        "recall@1": false,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.021539208013564348,
+      "rerank_s": 5.115318791999016
+    },
+    {
+      "id": "q02",
+      "question": "How is the AVW200 vibrating wire interface used with the strain gauges?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849",
+          "child_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.2 AVW200 Vibrating Wire Interface"
+        },
+        {
+          "rank": 2,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 3,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 4,
+          "parent_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d",
+          "child_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.4 Geokon 4200 Vibrating Wire Strain Gauge"
+        },
+        {
+          "rank": 5,
+          "parent_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984",
+          "child_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.2 Sensor-Based Monitoring and Data Acquisition"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.6,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.021224708019872196,
+      "rerank_s": 0.13684362499043345
+    },
+    {
+      "id": "q03",
+      "question": "What does the AM16/32B multiplexer do in the hardware layout?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "609ddd84653986345c5979a9d95b0640cd4d4b4456b8ab5d54f5775eae48b57a",
+          "child_id": "609ddd84653986345c5979a9d95b0640cd4d4b4456b8ab5d54f5775eae48b57a:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.3 AM16/32B Multiplexer"
+        },
+        {
+          "rank": 2,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        },
+        {
+          "rank": 3,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8",
+          "child_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.1 Datalogger-AVW200-Muliplexer-Sensor Connections"
+        },
+        {
+          "rank": 5,
+          "parent_id": "31738a30def708c668eefc9a4b2e77a482a091dedbb0443f5421fc3b181c52b9",
+          "child_id": "31738a30def708c668eefc9a4b2e77a482a091dedbb0443f5421fc3b181c52b9:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.3 Battery life and Diagnostics"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 1.0,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02870208398962859,
+      "rerank_s": 0.14127162500517443
+    },
+    {
+      "id": "q04",
+      "question": "Describe the Geokon 4200 vibrating wire strain gauge.",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d",
+          "child_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.4 Geokon 4200 Vibrating Wire Strain Gauge"
+        },
+        {
+          "rank": 2,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 3,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 4,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:6",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+          "child_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:3",
+          "label": "2 LITERATURE SURVEY \u203a 2.4 Machine Learning and Deep Learning for Struc-"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 1.0,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.022257500007981434,
+      "rerank_s": 0.138255832993309
+    },
+    {
+      "id": "q05",
+      "question": "How does the feedforward autoencoder detect anomalies in strain data?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        },
+        {
+          "rank": 2,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:1",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 3,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 4,
+          "parent_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87",
+          "child_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.5 LSTM Architecture"
+        },
+        {
+          "rank": 5,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 2,
+      "metrics": {
+        "first_hit_rank": 2,
+        "mrr": 0.5,
+        "context_precision@5": 1.0,
+        "recall@1": false,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.021809500001836568,
+      "rerank_s": 0.13995491700188722
+    },
+    {
+      "id": "q06",
+      "question": "How does the LSTM autoencoder differ from the feedforward model and what sequence lengths were used?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:2",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 2,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        },
+        {
+          "rank": 4,
+          "parent_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0",
+          "child_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.9 Effect of Sequence Length"
+        },
+        {
+          "rank": 5,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        }
+      ],
+      "hit": false,
+      "hit_exact": false,
+      "first_hit_rank": null,
+      "metrics": {
+        "first_hit_rank": null,
+        "mrr": 0.0,
+        "context_precision@5": 0.4,
+        "recall@1": false,
+        "recall@3": false,
+        "recall@5": false,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02762620801513549,
+      "rerank_s": 0.1391609169950243
+    },
+    {
+      "id": "q07",
+      "question": "What reconstruction results were reported for the U.S. Grant Bridge, including the sensor fault on sensor BU?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        },
+        {
+          "rank": 2,
+          "parent_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5",
+          "child_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.1 Reconstruction Results"
+        },
+        {
+          "rank": 3,
+          "parent_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c",
+          "child_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge"
+        },
+        {
+          "rank": 4,
+          "parent_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842",
+          "child_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.4 Reason for choosing\u03bb= 15"
+        },
+        {
+          "rank": 5,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02969870799279306,
+      "rerank_s": 0.1196669170021778
+    },
+    {
+      "id": "q08",
+      "question": "What was the effect of sequence length on the Ironton-Russell Bridge results?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0",
+          "child_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.9 Effect of Sequence Length"
+        },
+        {
+          "rank": 2,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 3,
+          "parent_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6",
+          "child_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6:0",
+          "label": "5 Results and Outputs"
+        },
+        {
+          "rank": 4,
+          "parent_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876",
+          "child_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876:0",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge"
+        },
+        {
+          "rank": 5,
+          "parent_id": "1bb4bb956a2924f6730759964db6d01670c554732ece5ef797d9c9346e9f4d0d",
+          "child_id": "1bb4bb956a2924f6730759964db6d01670c554732ece5ef797d9c9346e9f4d0d:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.3 Wireless Communication and Remote Monitor-"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 1.0,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.027953416996751912,
+      "rerank_s": 0.11473879200639203
+    },
+    {
+      "id": "q09",
+      "question": "What training configuration was used for the anomaly detection models?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 2,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:1",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        },
+        {
+          "rank": 3,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:1",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 4,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:0",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.4,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.0280867919937009,
+      "rerank_s": 0.14240629199775867
+    },
+    {
+      "id": "q10",
+      "question": "What future work does the thesis propose?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 2,
+          "parent_id": "eaf6a98f3b9e02fe5e9d78db4c9d32b5dd965eb1d34322799596f5e8479ce74c",
+          "child_id": "eaf6a98f3b9e02fe5e9d78db4c9d32b5dd965eb1d34322799596f5e8479ce74c:2",
+          "label": "1 INTRODUCTION \u203a 1.1 Background and Motivation"
+        },
+        {
+          "rank": 3,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:0",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "97b8736b7ae39349e45cc0d006d6cabd6fbaf43754321446d474d6a2005e0004",
+          "child_id": "97b8736b7ae39349e45cc0d006d6cabd6fbaf43754321446d474d6a2005e0004:0",
+          "label": "2 LITERATURE SURVEY"
+        },
+        {
+          "rank": 5,
+          "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+          "child_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:1",
+          "label": "2 LITERATURE SURVEY \u203a 2.4 Machine Learning and Deep Learning for Struc-"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 3,
+      "metrics": {
+        "first_hit_rank": 3,
+        "mrr": 0.3333333333333333,
+        "context_precision@5": 0.2,
+        "recall@1": false,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.03130287399108056,
+      "rerank_s": 0.14070016700134147
+    },
+    {
+      "id": "q11",
+      "question": "What threshold multiplier was used on the U.S. Grant Bridge dataset?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842",
+          "child_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.4 Reason for choosing\u03bb= 15"
+        },
+        {
+          "rank": 2,
+          "parent_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c",
+          "child_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge"
+        },
+        {
+          "rank": 3,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 4,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        },
+        {
+          "rank": 5,
+          "parent_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6",
+          "child_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6:0",
+          "label": "5 Results and Outputs"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.6,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.027370416995836422,
+      "rerank_s": 0.14246995800931472
+    },
+    {
+      "id": "q12",
+      "question": "What does the /api/plot-data endpoint return?",
+      "category": "dashboard",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec",
+          "child_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.1 Data Processing APIs"
+        },
+        {
+          "rank": 2,
+          "parent_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a",
+          "child_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI)"
+        },
+        {
+          "rank": 3,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        },
+        {
+          "rank": 4,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:6",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 5,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.6,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.027641541018965654,
+      "rerank_s": 0.13981308399525005
+    },
+    {
+      "id": "q13",
+      "question": "Why does the thesis say visual bridge inspections are not enough?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "eaf6a98f3b9e02fe5e9d78db4c9d32b5dd965eb1d34322799596f5e8479ce74c",
+          "child_id": "eaf6a98f3b9e02fe5e9d78db4c9d32b5dd965eb1d34322799596f5e8479ce74c:0",
+          "label": "1 INTRODUCTION \u203a 1.1 Background and Motivation"
+        },
+        {
+          "rank": 2,
+          "parent_id": "057eb3b346d8bd87af24fb95213bd5dfd1668d944729c57672430cfa30059eba",
+          "child_id": "057eb3b346d8bd87af24fb95213bd5dfd1668d944729c57672430cfa30059eba:0",
+          "label": "1 INTRODUCTION \u203a 1.2 Problem Statement"
+        },
+        {
+          "rank": 3,
+          "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+          "child_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:3",
+          "label": "2 LITERATURE SURVEY \u203a 2.4 Machine Learning and Deep Learning for Struc-"
+        },
+        {
+          "rank": 4,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:1",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.6,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02914579099160619,
+      "rerank_s": 0.1409335420030402
+    },
+    {
+      "id": "q14",
+      "question": "How does today's traffic on the Brent Spence Bridge compare with the traffic it was designed for?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "057eb3b346d8bd87af24fb95213bd5dfd1668d944729c57672430cfa30059eba",
+          "child_id": "057eb3b346d8bd87af24fb95213bd5dfd1668d944729c57672430cfa30059eba:0",
+          "label": "1 INTRODUCTION \u203a 1.2 Problem Statement"
+        },
+        {
+          "rank": 2,
+          "parent_id": "eaf6a98f3b9e02fe5e9d78db4c9d32b5dd965eb1d34322799596f5e8479ce74c",
+          "child_id": "eaf6a98f3b9e02fe5e9d78db4c9d32b5dd965eb1d34322799596f5e8479ce74c:2",
+          "label": "1 INTRODUCTION \u203a 1.1 Background and Motivation"
+        },
+        {
+          "rank": 3,
+          "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+          "child_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:3",
+          "label": "2 LITERATURE SURVEY \u203a 2.4 Machine Learning and Deep Learning for Struc-"
+        },
+        {
+          "rank": 4,
+          "parent_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a",
+          "child_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI)"
+        },
+        {
+          "rank": 5,
+          "parent_id": "c14cc45ebb42723d0c0a01d822cc2ed1644adb384b82d13e3abcb20ebda58662",
+          "child_id": "c14cc45ebb42723d0c0a01d822cc2ed1644adb384b82d13e3abcb20ebda58662:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.3 User Interaction and Features"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.4,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.028819790997658856,
+      "rerank_s": 0.14084420900326222
+    },
+    {
+      "id": "q15",
+      "question": "Which four pieces do the cited reviews say an integrated bridge monitor needs?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "51166d630f8b17afd93bfed39dd10e663a03ee8471f70039a1c4174ec478fc2c",
+          "child_id": "51166d630f8b17afd93bfed39dd10e663a03ee8471f70039a1c4174ec478fc2c:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.1 Structural Health Monitoring Systems"
+        },
+        {
+          "rank": 2,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:4",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 3,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        },
+        {
+          "rank": 4,
+          "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+          "child_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.4 Machine Learning and Deep Learning for Struc-"
+        },
+        {
+          "rank": 5,
+          "parent_id": "1bb4bb956a2924f6730759964db6d01670c554732ece5ef797d9c9346e9f4d0d",
+          "child_id": "1bb4bb956a2924f6730759964db6d01670c554732ece5ef797d9c9346e9f4d0d:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.3 Wireless Communication and Remote Monitor-"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.029529457999160513,
+      "rerank_s": 0.1431256670039147
+    },
+    {
+      "id": "q16",
+      "question": "Why does the literature review favor vibrating-wire gauges for monitoring that runs for years?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984",
+          "child_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.2 Sensor-Based Monitoring and Data Acquisition"
+        },
+        {
+          "rank": 2,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 3,
+          "parent_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d",
+          "child_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.4 Geokon 4200 Vibrating Wire Strain Gauge"
+        },
+        {
+          "rank": 4,
+          "parent_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849",
+          "child_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.2 AVW200 Vibrating Wire Interface"
+        },
+        {
+          "rank": 5,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:5",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02861187500820961,
+      "rerank_s": 0.14312804100336507
+    },
+    {
+      "id": "q17",
+      "question": "What alternative to wired monitoring does the review describe for spreading sensors across a bridge?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "1bb4bb956a2924f6730759964db6d01670c554732ece5ef797d9c9346e9f4d0d",
+          "child_id": "1bb4bb956a2924f6730759964db6d01670c554732ece5ef797d9c9346e9f4d0d:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.3 Wireless Communication and Remote Monitor-"
+        },
+        {
+          "rank": 2,
+          "parent_id": "51166d630f8b17afd93bfed39dd10e663a03ee8471f70039a1c4174ec478fc2c",
+          "child_id": "51166d630f8b17afd93bfed39dd10e663a03ee8471f70039a1c4174ec478fc2c:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.1 Structural Health Monitoring Systems"
+        },
+        {
+          "rank": 3,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:5",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984",
+          "child_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.2 Sensor-Based Monitoring and Data Acquisition"
+        },
+        {
+          "rank": 5,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.027382375003071502,
+      "rerank_s": 0.1460377079929458
+    },
+    {
+      "id": "q18",
+      "question": "Why does the literature review say a finite-element update is a poor fit for live monitoring?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+          "child_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:2",
+          "label": "2 LITERATURE SURVEY \u203a 2.4 Machine Learning and Deep Learning for Struc-"
+        },
+        {
+          "rank": 2,
+          "parent_id": "51166d630f8b17afd93bfed39dd10e663a03ee8471f70039a1c4174ec478fc2c",
+          "child_id": "51166d630f8b17afd93bfed39dd10e663a03ee8471f70039a1c4174ec478fc2c:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.1 Structural Health Monitoring Systems"
+        },
+        {
+          "rank": 3,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:4",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "999fa3219dcce7c66517d62a1012927075db9bbb0b86a8838bafa27f3e4f7bb9",
+          "child_id": "999fa3219dcce7c66517d62a1012927075db9bbb0b86a8838bafa27f3e4f7bb9:1",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.6 Decoder Design"
+        },
+        {
+          "rank": 5,
+          "parent_id": "97b8736b7ae39349e45cc0d006d6cabd6fbaf43754321446d474d6a2005e0004",
+          "child_id": "97b8736b7ae39349e45cc0d006d6cabd6fbaf43754321446d474d6a2005e0004:0",
+          "label": "2 LITERATURE SURVEY"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02314362599281594,
+      "rerank_s": 0.1425388329953421
+    },
+    {
+      "id": "q19",
+      "question": "Which four pieces make up the cabinet that logs the bridge?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 2,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        },
+        {
+          "rank": 3,
+          "parent_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c",
+          "child_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge"
+        },
+        {
+          "rank": 4,
+          "parent_id": "057eb3b346d8bd87af24fb95213bd5dfd1668d944729c57672430cfa30059eba",
+          "child_id": "057eb3b346d8bd87af24fb95213bd5dfd1668d944729c57672430cfa30059eba:0",
+          "label": "1 INTRODUCTION \u203a 1.2 Problem Statement"
+        },
+        {
+          "rank": 5,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.0281785410043085,
+      "rerank_s": 0.14222112500283401
+    },
+    {
+      "id": "q20",
+      "question": "What Campbell logger stores the field measurements, and on what memory?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518",
+          "child_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.1 CR1000XE Datalogger"
+        },
+        {
+          "rank": 2,
+          "parent_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b",
+          "child_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b:0",
+          "label": "3 HARDWARE \u203a 3.3 Hardware Application Notes \u203a 3.3.2 Data Storage and Field Data Collection from Loggernet"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90",
+          "child_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.2 Data Ingestion Pipeline"
+        },
+        {
+          "rank": 4,
+          "parent_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1",
+          "child_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.2 Loggernet CRBasic Code"
+        },
+        {
+          "rank": 5,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02850395800487604,
+      "rerank_s": 0.14483558299252763
+    },
+    {
+      "id": "q21",
+      "question": "What does the AVW200 do to a vibrating wire before it reports a frequency?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849",
+          "child_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.2 AVW200 Vibrating Wire Interface"
+        },
+        {
+          "rank": 2,
+          "parent_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1",
+          "child_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.2 Loggernet CRBasic Code"
+        },
+        {
+          "rank": 3,
+          "parent_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8",
+          "child_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.1 Datalogger-AVW200-Muliplexer-Sensor Connections"
+        },
+        {
+          "rank": 4,
+          "parent_id": "f7b26b3e9ad557b92be7e73e6b7045c178586f5bc769ac8e1fe37859cbc27585",
+          "child_id": "f7b26b3e9ad557b92be7e73e6b7045c178586f5bc769ac8e1fe37859cbc27585:1",
+          "label": "3 HARDWARE \u203a 3.3 Hardware Application Notes \u203a 3.3.1 Setup Issues (AVW200, CR1000X)"
+        },
+        {
+          "rank": 5,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.028851832990767434,
+      "rerank_s": 0.14546825000434183
+    },
+    {
+      "id": "q22",
+      "question": "What switching mode does this project use on the multiplexer?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "609ddd84653986345c5979a9d95b0640cd4d4b4456b8ab5d54f5775eae48b57a",
+          "child_id": "609ddd84653986345c5979a9d95b0640cd4d4b4456b8ab5d54f5775eae48b57a:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.3 AM16/32B Multiplexer"
+        },
+        {
+          "rank": 2,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 3,
+          "parent_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8",
+          "child_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.1 Datalogger-AVW200-Muliplexer-Sensor Connections"
+        },
+        {
+          "rank": 4,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.03132170801109169,
+      "rerank_s": 0.14616424999258015
+    },
+    {
+      "id": "q23",
+      "question": "How long is the standard Geokon 4200 gauge?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d",
+          "child_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.4 Geokon 4200 Vibrating Wire Strain Gauge"
+        },
+        {
+          "rank": 2,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 3,
+          "parent_id": "31738a30def708c668eefc9a4b2e77a482a091dedbb0443f5421fc3b181c52b9",
+          "child_id": "31738a30def708c668eefc9a4b2e77a482a091dedbb0443f5421fc3b181c52b9:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.3 Battery life and Diagnostics"
+        },
+        {
+          "rank": 4,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:3",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.022863916994538158,
+      "rerank_s": 0.1459121670050081
+    },
+    {
+      "id": "q24",
+      "question": "How does the logger talk to the vibrating-wire interface?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 2,
+          "parent_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1",
+          "child_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.2 Loggernet CRBasic Code"
+        },
+        {
+          "rank": 3,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849",
+          "child_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.2 AVW200 Vibrating Wire Interface"
+        },
+        {
+          "rank": 5,
+          "parent_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8",
+          "child_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.1 Datalogger-AVW200-Muliplexer-Sensor Connections"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 5,
+      "metrics": {
+        "first_hit_rank": 5,
+        "mrr": 0.2,
+        "context_precision@5": 0.2,
+        "recall@1": false,
+        "recall@3": false,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.020925250995787792,
+      "rerank_s": 0.14081429099314846
+    },
+    {
+      "id": "q25",
+      "question": "What program runs on the logger to scan the gauges?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1",
+          "child_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.2 Loggernet CRBasic Code"
+        },
+        {
+          "rank": 2,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 3,
+          "parent_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b",
+          "child_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b:0",
+          "label": "3 HARDWARE \u203a 3.3 Hardware Application Notes \u203a 3.3.2 Data Storage and Field Data Collection from Loggernet"
+        },
+        {
+          "rank": 4,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 5,
+          "parent_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518",
+          "child_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.1 CR1000XE Datalogger"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.027012623992050067,
+      "rerank_s": 0.14265670900931582
+    },
+    {
+      "id": "q26",
+      "question": "Which battery pack was used in the field endurance test, and how fast was the scan?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "31738a30def708c668eefc9a4b2e77a482a091dedbb0443f5421fc3b181c52b9",
+          "child_id": "31738a30def708c668eefc9a4b2e77a482a091dedbb0443f5421fc3b181c52b9:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.3 Battery life and Diagnostics"
+        },
+        {
+          "rank": 2,
+          "parent_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1",
+          "child_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.2 Loggernet CRBasic Code"
+        },
+        {
+          "rank": 3,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b",
+          "child_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b:0",
+          "label": "3 HARDWARE \u203a 3.3 Hardware Application Notes \u203a 3.3.2 Data Storage and Field Data Collection from Loggernet"
+        },
+        {
+          "rank": 5,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:2",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.027990540998871438,
+      "rerank_s": 0.14930204200209118
+    },
+    {
+      "id": "q27",
+      "question": "What went wrong when the AVW200 and the logger were first wired together?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "f7b26b3e9ad557b92be7e73e6b7045c178586f5bc769ac8e1fe37859cbc27585",
+          "child_id": "f7b26b3e9ad557b92be7e73e6b7045c178586f5bc769ac8e1fe37859cbc27585:0",
+          "label": "3 HARDWARE \u203a 3.3 Hardware Application Notes \u203a 3.3.1 Setup Issues (AVW200, CR1000X)"
+        },
+        {
+          "rank": 2,
+          "parent_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8",
+          "child_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.1 Datalogger-AVW200-Muliplexer-Sensor Connections"
+        },
+        {
+          "rank": 3,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 4,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1",
+          "child_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1:0",
+          "label": "3 HARDWARE \u203a 3.2 Hardware Layout and Connections \u203a 3.2.2 Loggernet CRBasic Code"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02392366700223647,
+      "rerank_s": 0.14309233300446067
+    },
+    {
+      "id": "q28",
+      "question": "How are the logger files collected from the field cabinet?",
+      "category": "hardware",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b",
+          "child_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b:0",
+          "label": "3 HARDWARE \u203a 3.3 Hardware Application Notes \u203a 3.3.2 Data Storage and Field Data Collection from Loggernet"
+        },
+        {
+          "rank": 2,
+          "parent_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90",
+          "child_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.2 Data Ingestion Pipeline"
+        },
+        {
+          "rank": 3,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:2",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518",
+          "child_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System \u203a 3.1.1 CR1000XE Datalogger"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02365375100634992,
+      "rerank_s": 0.14354741599527188
+    },
+    {
+      "id": "q29",
+      "question": "What sits in front of the React app on the university server?",
+      "category": "dashboard",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a",
+          "child_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI)"
+        },
+        {
+          "rank": 2,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 3,
+          "parent_id": "a1f8be7beee27f21c07214936411df97315bd166e17ce921b6084d219d13a855",
+          "child_id": "a1f8be7beee27f21c07214936411df97315bd166e17ce921b6084d219d13a855:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.1 Frontend Architecture"
+        },
+        {
+          "rank": 4,
+          "parent_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec",
+          "child_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.1 Data Processing APIs"
+        },
+        {
+          "rank": 5,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:6",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.6,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02998045799904503,
+      "rerank_s": 0.14115441699686926
+    },
+    {
+      "id": "q30",
+      "question": "Which front-end library draws the monitoring pages?",
+      "category": "dashboard",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        },
+        {
+          "rank": 2,
+          "parent_id": "a1f8be7beee27f21c07214936411df97315bd166e17ce921b6084d219d13a855",
+          "child_id": "a1f8be7beee27f21c07214936411df97315bd166e17ce921b6084d219d13a855:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.1 Frontend Architecture"
+        },
+        {
+          "rank": 3,
+          "parent_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec",
+          "child_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.1 Data Processing APIs"
+        },
+        {
+          "rank": 4,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a",
+          "child_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI)"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 2,
+      "metrics": {
+        "first_hit_rank": 2,
+        "mrr": 0.5,
+        "context_precision@5": 0.2,
+        "recall@1": false,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.028511290991446003,
+      "rerank_s": 0.1435575420036912
+    },
+    {
+      "id": "q31",
+      "question": "How many structure locations can the monitor dropdown select?",
+      "category": "dashboard",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        },
+        {
+          "rank": 2,
+          "parent_id": "c14cc45ebb42723d0c0a01d822cc2ed1644adb384b82d13e3abcb20ebda58662",
+          "child_id": "c14cc45ebb42723d0c0a01d822cc2ed1644adb384b82d13e3abcb20ebda58662:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.3 User Interaction and Features"
+        },
+        {
+          "rank": 3,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:1",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 4,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 5,
+          "parent_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984",
+          "child_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984:0",
+          "label": "2 LITERATURE SURVEY \u203a 2.2 Sensor-Based Monitoring and Data Acquisition"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.023844123992603272,
+      "rerank_s": 0.14022366701101419
+    },
+    {
+      "id": "q32",
+      "question": "Which public pages does the site expose besides the monitor?",
+      "category": "dashboard",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        },
+        {
+          "rank": 2,
+          "parent_id": "c14cc45ebb42723d0c0a01d822cc2ed1644adb384b82d13e3abcb20ebda58662",
+          "child_id": "c14cc45ebb42723d0c0a01d822cc2ed1644adb384b82d13e3abcb20ebda58662:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.3 User Interaction and Features"
+        },
+        {
+          "rank": 3,
+          "parent_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a",
+          "child_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI)"
+        },
+        {
+          "rank": 4,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:5",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90",
+          "child_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.2 Data Ingestion Pipeline"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 2,
+      "metrics": {
+        "first_hit_rank": 2,
+        "mrr": 0.5,
+        "context_precision@5": 0.4,
+        "recall@1": false,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.022509625006932765,
+      "rerank_s": 0.13996341699385084
+    },
+    {
+      "id": "q33",
+      "question": "What does the plot endpoint return when a gauge reading failed?",
+      "category": "dashboard",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec",
+          "child_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.1 Data Processing APIs"
+        },
+        {
+          "rank": 2,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        },
+        {
+          "rank": 4,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:6",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 5,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.4,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.027475709008285776,
+      "rerank_s": 0.11902258299232926
+    },
+    {
+      "id": "q34",
+      "question": "Where do the CSV files go before the website can plot them?",
+      "category": "dashboard",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90",
+          "child_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.2 Data Ingestion Pipeline"
+        },
+        {
+          "rank": 2,
+          "parent_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec",
+          "child_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.1 Data Processing APIs"
+        },
+        {
+          "rank": 3,
+          "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+          "child_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.1 Graphical User Interface (GUI) \u203a 4.1.2 Display and Visualization Scheme"
+        },
+        {
+          "rank": 4,
+          "parent_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b",
+          "child_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b:0",
+          "label": "3 HARDWARE \u203a 3.3 Hardware Application Notes \u203a 3.3.2 Data Storage and Field Data Collection from Loggernet"
+        },
+        {
+          "rank": 5,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:6",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.030438041998422705,
+      "rerank_s": 0.14087629099958576
+    },
+    {
+      "id": "q35",
+      "question": "How is strain storage split across the piers?",
+      "category": "dashboard",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90",
+          "child_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.2 Backend Services \u203a 4.2.2 Data Ingestion Pipeline"
+        },
+        {
+          "rank": 2,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:8",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 3,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 4,
+          "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+          "child_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+          "label": "3 HARDWARE \u203a 3.1 Local Data Acquisition System"
+        },
+        {
+          "rank": 5,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        }
+      ],
+      "hit": false,
+      "hit_exact": false,
+      "first_hit_rank": null,
+      "metrics": {
+        "first_hit_rank": null,
+        "mrr": 0.0,
+        "context_precision@5": 0.0,
+        "recall@1": false,
+        "recall@3": false,
+        "recall@5": false,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.028041291996487416,
+      "rerank_s": 0.14117620799515862
+    },
+    {
+      "id": "q36",
+      "question": "Why were autoencoders chosen instead of a classifier that needs labeled damage?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        },
+        {
+          "rank": 2,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:2",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 3,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:1",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        },
+        {
+          "rank": 4,
+          "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+          "child_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:2",
+          "label": "2 LITERATURE SURVEY \u203a 2.4 Machine Learning and Deep Learning for Struc-"
+        },
+        {
+          "rank": 5,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.6,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.030175416002748534,
+      "rerank_s": 0.14151416700042319
+    },
+    {
+      "id": "q37",
+      "question": "What loss does the feedforward autoencoder minimize?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 2,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        },
+        {
+          "rank": 4,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        },
+        {
+          "rank": 5,
+          "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+          "child_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:3",
+          "label": "2 LITERATURE SURVEY \u203a 2.4 Machine Learning and Deep Learning for Struc-"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.6,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.030555916018784046,
+      "rerank_s": 0.1443265839916421
+    },
+    {
+      "id": "q38",
+      "question": "Which gate lets the LSTM discard part of its previous cell state?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        },
+        {
+          "rank": 2,
+          "parent_id": "999fa3219dcce7c66517d62a1012927075db9bbb0b86a8838bafa27f3e4f7bb9",
+          "child_id": "999fa3219dcce7c66517d62a1012927075db9bbb0b86a8838bafa27f3e4f7bb9:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.6 Decoder Design"
+        },
+        {
+          "rank": 3,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 4,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:2",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 5,
+          "parent_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6",
+          "child_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6:0",
+          "label": "5 Results and Outputs"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.030683709017466754,
+      "rerank_s": 0.14195241598645225
+    },
+    {
+      "id": "q39",
+      "question": "Which threshold multiplier left the healthy Grant gauges unmarked?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 2,
+          "parent_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842",
+          "child_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.4 Reason for choosing\u03bb= 15"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        },
+        {
+          "rank": 4,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:1",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 5,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:1",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 2,
+      "metrics": {
+        "first_hit_rank": 2,
+        "mrr": 0.5,
+        "context_precision@5": 0.2,
+        "recall@1": false,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.03026841599785257,
+      "rerank_s": 0.1426403340010438
+    },
+    {
+      "id": "q40",
+      "question": "How is the LSTM encoder stacked relative to the feedforward net?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 2,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:2",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 3,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        },
+        {
+          "rank": 4,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        },
+        {
+          "rank": 5,
+          "parent_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87",
+          "child_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.5 LSTM Architecture"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 5,
+      "metrics": {
+        "first_hit_rank": 5,
+        "mrr": 0.2,
+        "context_precision@5": 0.2,
+        "recall@1": false,
+        "recall@3": false,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.029949707997730002,
+      "rerank_s": 0.14338041699375026
+    },
+    {
+      "id": "q41",
+      "question": "How does the LSTM decoder turn its hidden state back into strain and temperature?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "999fa3219dcce7c66517d62a1012927075db9bbb0b86a8838bafa27f3e4f7bb9",
+          "child_id": "999fa3219dcce7c66517d62a1012927075db9bbb0b86a8838bafa27f3e4f7bb9:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.6 Decoder Design"
+        },
+        {
+          "rank": 2,
+          "parent_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87",
+          "child_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.5 LSTM Architecture"
+        },
+        {
+          "rank": 3,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 4,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 5,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.0325626249978086,
+      "rerank_s": 0.14623450000362936
+    },
+    {
+      "id": "q42",
+      "question": "Which optimizer fits both autoencoders?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 2,
+          "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+          "child_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.2 Feedforward Autoencoder"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        },
+        {
+          "rank": 4,
+          "parent_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87",
+          "child_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.5 LSTM Architecture"
+        },
+        {
+          "rank": 5,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.029969081995659508,
+      "rerank_s": 0.14450883399695158
+    },
+    {
+      "id": "q43",
+      "question": "Why is a single odd reading not treated as a damage event?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "fcf283fc99f027869bf70d8581d4e67edc042cceecf34b4cd0ab2bd0ab760eb0",
+          "child_id": "fcf283fc99f027869bf70d8581d4e67edc042cceecf34b4cd0ab2bd0ab760eb0:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.8 Event Persistence"
+        },
+        {
+          "rank": 2,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        },
+        {
+          "rank": 4,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:1",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 5,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.030477916996460408,
+      "rerank_s": 0.27082645799964666
+    },
+    {
+      "id": "q44",
+      "question": "Which window lengths were tried on the Ironton sensor?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0",
+          "child_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.9 Effect of Sequence Length"
+        },
+        {
+          "rank": 2,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 3,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:3",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 4,
+          "parent_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876",
+          "child_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876:0",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge"
+        },
+        {
+          "rank": 5,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:1",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.017366457992466167,
+      "rerank_s": 0.214468542006216
+    },
+    {
+      "id": "q45",
+      "question": "What months does the U.S. Grant Bridge record cover?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c",
+          "child_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge"
+        },
+        {
+          "rank": 2,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        },
+        {
+          "rank": 4,
+          "parent_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5",
+          "child_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5:1",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.1 Reconstruction Results"
+        },
+        {
+          "rank": 5,
+          "parent_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842",
+          "child_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.4 Reason for choosing\u03bb= 15"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.01739437397918664,
+      "rerank_s": 0.11646304200985469
+    },
+    {
+      "id": "q46",
+      "question": "Which Grant gauge varies the most from one reading to the next?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 2,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        },
+        {
+          "rank": 3,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:5",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 4,
+          "parent_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5",
+          "child_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.1 Reconstruction Results"
+        },
+        {
+          "rank": 5,
+          "parent_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c",
+          "child_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 4,
+      "metrics": {
+        "first_hit_rank": 4,
+        "mrr": 0.25,
+        "context_precision@5": 0.2,
+        "recall@1": false,
+        "recall@3": false,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.020473166994634084,
+      "rerank_s": 0.2031325830030255
+    },
+    {
+      "id": "q47",
+      "question": "What does the thesis conclude about the June drops on Sensor BU?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        },
+        {
+          "rank": 2,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 3,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:0",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 4,
+          "parent_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5",
+          "child_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.1 Reconstruction Results"
+        },
+        {
+          "rank": 5,
+          "parent_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c",
+          "child_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.4,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.017565542002557777,
+      "rerank_s": 0.11339958300231956
+    },
+    {
+      "id": "q48",
+      "question": "Which bridge's construction log is used as the real-event check?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 2,
+          "parent_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876",
+          "child_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876:0",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge"
+        },
+        {
+          "rank": 3,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:1",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 4,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:8",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 5,
+          "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+          "child_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:1",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.2 Sensor Fault on Sensor DU"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 2,
+      "metrics": {
+        "first_hit_rank": 2,
+        "mrr": 0.5,
+        "context_precision@5": 0.2,
+        "recall@1": false,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.028404291995684616,
+      "rerank_s": 0.12260033300844952
+    },
+    {
+      "id": "q49",
+      "question": "What does the thesis show for segment B27 during the construction window?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        },
+        {
+          "rank": 2,
+          "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+          "child_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:4",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge \u203a 5.2.1 Results by Sensor"
+        },
+        {
+          "rank": 3,
+          "parent_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876",
+          "child_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876:0",
+          "label": "5 Results and Outputs \u203a 5.2 Ironton-Russell Bridge"
+        },
+        {
+          "rank": 4,
+          "parent_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0",
+          "child_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.9 Effect of Sequence Length"
+        },
+        {
+          "rank": 5,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:0",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.6,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.026731168007245287,
+      "rerank_s": 0.2212044159969082
+    },
+    {
+      "id": "q50",
+      "question": "Which two bridges were used to test the LSTM autoencoder?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6",
+          "child_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6:0",
+          "label": "5 Results and Outputs"
+        },
+        {
+          "rank": 2,
+          "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+          "child_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.7 Model Training and Configuration"
+        },
+        {
+          "rank": 3,
+          "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+          "child_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.1 Overview and Model Selection"
+        },
+        {
+          "rank": 4,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 5,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 5,
+      "metrics": {
+        "first_hit_rank": 5,
+        "mrr": 0.2,
+        "context_precision@5": 0.2,
+        "recall@1": false,
+        "recall@3": false,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.017770624996046536,
+      "rerank_s": 0.14320220799709205
+    },
+    {
+      "id": "q51",
+      "question": "What synthetic test does the thesis say should be run on the clean Grant record?",
+      "category": "methodology",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+          "child_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:0",
+          "label": "6 Conclusions and Future work \u203a 6.2 Future Work"
+        },
+        {
+          "rank": 2,
+          "parent_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842",
+          "child_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.4 Reason for choosing\u03bb= 15"
+        },
+        {
+          "rank": 3,
+          "parent_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5",
+          "child_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5:1",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge \u203a 5.1.1 Reconstruction Results"
+        },
+        {
+          "rank": 4,
+          "parent_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c",
+          "child_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c:0",
+          "label": "5 Results and Outputs \u203a 5.1 U.S. Grant Bridge"
+        },
+        {
+          "rank": 5,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.028935167007148266,
+      "rerank_s": 0.12895162499626167
+    },
+    {
+      "id": "q52",
+      "question": "Which two bridges does the results chapter score with the final LSTM?",
+      "category": "results",
+      "answerable": true,
+      "scored": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "parent_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6",
+          "child_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6:0",
+          "label": "5 Results and Outputs"
+        },
+        {
+          "rank": 2,
+          "parent_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc",
+          "child_id": "790b90de2330e7834d9e99840c89f69316f2c0ef5fbbba3aa092f136112985dc:0",
+          "label": "6 Conclusions and Future work"
+        },
+        {
+          "rank": 3,
+          "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+          "child_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:1",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.3 LSTM Autoencoder"
+        },
+        {
+          "rank": 4,
+          "parent_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0",
+          "child_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0:0",
+          "label": "4 SOFTWARE SYSTEM OVERVIEW \u203a 4.3 Machine Learning Models \u203a 4.3.9 Effect of Sequence Length"
+        },
+        {
+          "rank": 5,
+          "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+          "child_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:1",
+          "label": "6 Conclusions and Future work \u203a 6.1 Conclusions"
+        }
+      ],
+      "hit": true,
+      "hit_exact": true,
+      "first_hit_rank": 1,
+      "metrics": {
+        "first_hit_rank": 1,
+        "mrr": 1.0,
+        "context_precision@5": 0.2,
+        "recall@1": true,
+        "recall@3": true,
+        "recall@5": true,
+        "llm_contains_enough": null,
+        "recall_source": "exact"
+      },
+      "retrieval_s": 0.02920562600775156,
+      "rerank_s": 0.14299883299099747
+    }
+  ]
+}

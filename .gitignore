@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+
+# Database
+*.db
+*.sqlite3
+*.bin
+
+# Local Python / RAG
+.venv/
+mlruns/
+thesis_rag/.venv/
+thesis_rag/storage/chroma/
+thesis_rag/__pycache__/
+
+# Generated analysis artifacts (too large for GitHub)
+results/b27_jobs/
+results/b27_artifacts/
+results/b27_lstm_graphs/
+results/b27_lstm_graphs_48/
+results/b27_lstm_graphs_events/
+results/b27_lstm_graphs_15sigma_events/
+results/b27_no_holdout_5sigma/
+
+# Temporary files
+*.tmp
+*.temp
+uploads/

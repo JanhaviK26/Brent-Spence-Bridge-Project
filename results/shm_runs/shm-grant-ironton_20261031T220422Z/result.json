@@ -1,0 +1,752 @@
+{
+  "created_at": "2026-10-31T22:04:24.930673+00:00",
+  "site": "ironton",
+  "sensor": "Strain(5)",
+  "n_points": 15863,
+  "n_windows": 7,
+  "train_n": 11104,
+  "injected_events": [
+    {
+      "start": "2016-05-03 18:00:00",
+      "end": "2016-05-04 17:30:00",
+      "amplitude_sigma": 2.0
+    },
+    {
+      "start": "2016-04-12 19:30:00",
+      "end": "2016-04-13 19:00:00",
+      "amplitude_sigma": 4.0
+    },
+    {
+      "start": "2016-03-31 12:00:00",
+      "end": "2016-04-01 11:30:00",
+      "amplitude_sigma": 8.0
+    },
+    {
+      "start": "2016-03-07 19:30:00",
+      "end": "2016-03-08 19:00:00",
+      "amplitude_sigma": 12.0
+    }
+  ],
+  "models": {
+    "zscore": {
+      "event_f1": 0.4,
+      "precision": 1.0,
+      "recall": 0.25,
+      "tp": 1.0,
+      "fp": 0.0,
+      "fn": 3.0,
+      "mean_detection_delay_h": 0.0,
+      "false_alarms_per_month": 0.0,
+      "n_pred_events": 1.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.0,
+        "8.0": 0.0,
+        "12.0": 1.0
+      },
+      "n_flags": 48
+    },
+    "ewma": {
+      "event_f1": 0.5,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "tp": 4.0,
+      "fp": 8.0,
+      "fn": 0.0,
+      "mean_detection_delay_h": 0.0,
+      "false_alarms_per_month": 0.6430352112676057,
+      "n_pred_events": 12.0,
+      "f1_by_amplitude": {
+        "2.0": 0.15384615384615385,
+        "4.0": 0.15384615384615385,
+        "8.0": 0.15384615384615385,
+        "12.0": 0.15384615384615385
+      },
+      "n_flags": 65
+    },
+    "cusum": {
+      "event_f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 4.0,
+      "mean_detection_delay_h": null,
+      "false_alarms_per_month": 0.0,
+      "n_pred_events": 0.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.0,
+        "8.0": 0.0,
+        "12.0": 0.0
+      },
+      "n_flags": 0
+    },
+    "stl": {
+      "event_f1": 0.46153846153846156,
+      "precision": 0.3333333333333333,
+      "recall": 0.75,
+      "tp": 3.0,
+      "fp": 6.0,
+      "fn": 1.0,
+      "mean_detection_delay_h": 6.166666666666667,
+      "false_alarms_per_month": 0.48227640845070424,
+      "n_pred_events": 9.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.19999999999999998,
+        "8.0": 0.19999999999999998,
+        "12.0": 0.19999999999999998
+      },
+      "n_flags": 152
+    },
+    "isolation_forest": {
+      "event_f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 4.0,
+      "mean_detection_delay_h": null,
+      "false_alarms_per_month": 0.0,
+      "n_pred_events": 0.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.0,
+        "8.0": 0.0,
+        "12.0": 0.0
+      },
+      "n_flags": 0
+    },
+    "pca": {
+      "event_f1": 0.4444444444444445,
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "tp": 4.0,
+      "fp": 10.0,
+      "fn": 0.0,
+      "mean_detection_delay_h": 0.0,
+      "false_alarms_per_month": 0.803794014084507,
+      "n_pred_events": 14.0,
+      "f1_by_amplitude": {
+        "2.0": 0.13333333333333333,
+        "4.0": 0.13333333333333333,
+        "8.0": 0.13333333333333333,
+        "12.0": 0.13333333333333333
+      },
+      "n_flags": 102
+    },
+    "ff_ae": {
+      "event_f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 4.0,
+      "mean_detection_delay_h": null,
+      "false_alarms_per_month": 0.0,
+      "n_pred_events": 0.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.0,
+        "8.0": 0.0,
+        "12.0": 0.0
+      },
+      "n_flags": 0
+    },
+    "lstm_ae": {
+      "event_f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 4.0,
+      "mean_detection_delay_h": null,
+      "false_alarms_per_month": 0.0,
+      "n_pred_events": 0.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.0,
+        "8.0": 0.0,
+        "12.0": 0.0
+      },
+      "n_flags": 0
+    },
+    "tcn_ae": {
+      "event_f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 4.0,
+      "mean_detection_delay_h": null,
+      "false_alarms_per_month": 0.0,
+      "n_pred_events": 0.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.0,
+        "8.0": 0.0,
+        "12.0": 0.0
+      },
+      "n_flags": 0
+    },
+    "lstm_vae": {
+      "event_f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 4.0,
+      "mean_detection_delay_h": null,
+      "false_alarms_per_month": 0.0,
+      "n_pred_events": 0.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.0,
+        "8.0": 0.0,
+        "12.0": 0.0
+      },
+      "n_flags": 0
+    },
+    "lstm_forecast": {
+      "event_f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 4.0,
+      "mean_detection_delay_h": null,
+      "false_alarms_per_month": 0.0,
+      "n_pred_events": 0.0,
+      "f1_by_amplitude": {
+        "2.0": 0.0,
+        "4.0": 0.0,
+        "8.0": 0.0,
+        "12.0": 0.0
+      },
+      "n_flags": 0
+    }
+  },
+  "zscore_f1_by_seed": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+  ],
+  "threshold_sweep": {
+    "event_f1": 0.7272727272727273,
+    "precision": 0.5714285714285714,
+    "recall": 1.0,
+    "tp": 4.0,
+    "fp": 3.0,
+    "fn": 0.0,
+    "mean_detection_delay_h": 4.125,
+    "false_alarms_per_month": 0.24113820422535212,
+    "n_pred_events": 7.0,
+    "f1_by_amplitude": {
+      "2.0": 0.25,
+      "4.0": 0.25,
+      "8.0": 0.25,
+      "12.0": 0.25
+    },
+    "k": 3.0
+  },
+  "optuna": {
+    "event_f1": 0.7272727272727273,
+    "precision": 0.5714285714285714,
+    "recall": 1.0,
+    "tp": 4.0,
+    "fp": 3.0,
+    "fn": 0.0,
+    "mean_detection_delay_h": 4.125,
+    "false_alarms_per_month": 0.24113820422535212,
+    "n_pred_events": 7.0,
+    "f1_by_amplitude": {
+      "2.0": 0.25,
+      "4.0": 0.25,
+      "8.0": 0.25,
+      "12.0": 0.25
+    },
+    "k": 3.0
+  },
+  "evaluation": {
+    "synthetic": {
+      "title": "A. Lab test \u2014 synthetic bumps added to this channel",
+      "note": "Four fake boxcar events are written onto the test split. Event F1 / delay / FA/month are only about those fakes.",
+      "n_injected": 4,
+      "models": {
+        "zscore": {
+          "event_f1": 0.4,
+          "precision": 1.0,
+          "recall": 0.25,
+          "tp": 1.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "mean_detection_delay_h": 0.0,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 1.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.0,
+            "8.0": 0.0,
+            "12.0": 1.0
+          },
+          "n_flags": 48
+        },
+        "ewma": {
+          "event_f1": 0.5,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "tp": 4.0,
+          "fp": 8.0,
+          "fn": 0.0,
+          "mean_detection_delay_h": 0.0,
+          "false_alarms_per_month": 0.6430352112676057,
+          "n_pred_events": 12.0,
+          "f1_by_amplitude": {
+            "2.0": 0.15384615384615385,
+            "4.0": 0.15384615384615385,
+            "8.0": 0.15384615384615385,
+            "12.0": 0.15384615384615385
+          },
+          "n_flags": 65
+        },
+        "cusum": {
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 4.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.0,
+            "8.0": 0.0,
+            "12.0": 0.0
+          },
+          "n_flags": 0
+        },
+        "stl": {
+          "event_f1": 0.46153846153846156,
+          "precision": 0.3333333333333333,
+          "recall": 0.75,
+          "tp": 3.0,
+          "fp": 6.0,
+          "fn": 1.0,
+          "mean_detection_delay_h": 6.166666666666667,
+          "false_alarms_per_month": 0.48227640845070424,
+          "n_pred_events": 9.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.19999999999999998,
+            "8.0": 0.19999999999999998,
+            "12.0": 0.19999999999999998
+          },
+          "n_flags": 152
+        },
+        "isolation_forest": {
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 4.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.0,
+            "8.0": 0.0,
+            "12.0": 0.0
+          },
+          "n_flags": 0
+        },
+        "pca": {
+          "event_f1": 0.4444444444444445,
+          "precision": 0.2857142857142857,
+          "recall": 1.0,
+          "tp": 4.0,
+          "fp": 10.0,
+          "fn": 0.0,
+          "mean_detection_delay_h": 0.0,
+          "false_alarms_per_month": 0.803794014084507,
+          "n_pred_events": 14.0,
+          "f1_by_amplitude": {
+            "2.0": 0.13333333333333333,
+            "4.0": 0.13333333333333333,
+            "8.0": 0.13333333333333333,
+            "12.0": 0.13333333333333333
+          },
+          "n_flags": 102
+        },
+        "ff_ae": {
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 4.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.0,
+            "8.0": 0.0,
+            "12.0": 0.0
+          },
+          "n_flags": 0
+        },
+        "lstm_ae": {
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 4.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.0,
+            "8.0": 0.0,
+            "12.0": 0.0
+          },
+          "n_flags": 0
+        },
+        "tcn_ae": {
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 4.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.0,
+            "8.0": 0.0,
+            "12.0": 0.0
+          },
+          "n_flags": 0
+        },
+        "lstm_vae": {
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 4.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.0,
+            "8.0": 0.0,
+            "12.0": 0.0
+          },
+          "n_flags": 0
+        },
+        "lstm_forecast": {
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 4.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "2.0": 0.0,
+            "4.0": 0.0,
+            "8.0": 0.0,
+            "12.0": 0.0
+          },
+          "n_flags": 0
+        }
+      },
+      "optuna": {
+        "event_f1": 0.7272727272727273,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "tp": 4.0,
+        "fp": 3.0,
+        "fn": 0.0,
+        "mean_detection_delay_h": 4.125,
+        "false_alarms_per_month": 0.24113820422535212,
+        "n_pred_events": 7.0,
+        "f1_by_amplitude": {
+          "2.0": 0.25,
+          "4.0": 0.25,
+          "8.0": 0.25,
+          "12.0": 0.25
+        },
+        "k": 3.0
+      },
+      "zscore_f1_by_seed": [
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "real": {
+      "title": "B. Field series \u2014 no synthetic bumps",
+      "note": "Ironton field series (no injection). Events are construction-log windows, not lab bumps.",
+      "kind": "ironton_construction_log",
+      "models": {
+        "zscore": {
+          "n_flags": 0,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "ewma": {
+          "n_flags": 11,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 4.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.3215176056338028,
+          "n_pred_events": 4.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "cusum": {
+          "n_flags": 0,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "stl": {
+          "n_flags": 5,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 2.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.1607588028169014,
+          "n_pred_events": 2.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "isolation_forest": {
+          "n_flags": 0,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "pca": {
+          "n_flags": 22,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 2.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.1607588028169014,
+          "n_pred_events": 2.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "ff_ae": {
+          "n_flags": 0,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "lstm_ae": {
+          "n_flags": 0,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "tcn_ae": {
+          "n_flags": 0,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "lstm_vae": {
+          "n_flags": 0,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        },
+        "lstm_forecast": {
+          "n_flags": 0,
+          "test_flag_rate": 0.0,
+          "event_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 7.0,
+          "mean_detection_delay_h": null,
+          "false_alarms_per_month": 0.0,
+          "n_pred_events": 0.0,
+          "f1_by_amplitude": {
+            "0.0": 0.0
+          },
+          "construction_events": 7,
+          "construction_events_detected": 0,
+          "construction_recall": 0.0
+        }
+      }
+    }
+  },
+  "real_events": {
+    "kind": "ironton_construction_log",
+    "note": "Ironton field series (no injection). Events are construction-log windows, not lab bumps."
+  },
+  "multi_sensor": {
+    "n_sensors": 7,
+    "n_flags": 1,
+    "per_feature_mse": {
+      "Strain(1)": 0.030322528261840252,
+      "Strain(2)": 0.006275893149599116,
+      "Strain(3)": 0.003951468933606963,
+      "Strain(4)": 0.0017683521863657435,
+      "Strain(6)": 0.007472269100514517,
+      "Strain(7)": 0.0006387236849026649,
+      "Strain(8)": 0.003670814143798721
+    },
+    "fault_vs_structural": {
+      "accuracy": 0.8999936944321836,
+      "n": 15859.0,
+      "coef": [
+        -1.705896717989272,
+        1.8106053470235022,
+        1.3834748457900188,
+        2.3294176549310186,
+        -0.8595929959217141,
+        -0.03124492887623872,
+        -2.40048137959899
+      ]
+    }
+  },
+  "run_dir": "/Users/janhavi/Downloads/Brent-Spence-Project-master 3/results/shm_runs/shm-grant-ironton_20261031T220422Z"
+}

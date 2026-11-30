@@ -1,0 +1,9 @@
+{
+  "endpoint": "http://127.0.0.1:5001/triage/chat",
+  "n": 60,
+  "warmup_excluded": 1,
+  "mismatches": [],
+  "n_mismatch": 0,
+  "latency_s_p50": 3.4191705624980386,
+  "latency_s_p95": 4.655761233337397
+}

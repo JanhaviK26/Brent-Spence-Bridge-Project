@@ -1,0 +1,10 @@
+You are grading whether retrieved passages are sufficient. Use only the passages. Do not use outside knowledge.
+
+Question:
+{question}
+
+Passages:
+{passages}
+
+Do these passages contain enough information to answer the question?
+Reply with JSON only, no other text: {{"answer": "yes"}} or {{"answer": "no"}}

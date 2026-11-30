@@ -1,0 +1,17 @@
+{
+  "experiment": "shm-grant-ironton",
+  "params": {
+    "site": "ironton",
+    "sensor": "Strain(6)",
+    "k": 8.0,
+    "include_deep": true,
+    "train_days": 49,
+    "hold_days": 11,
+    "test_days": 15
+  },
+  "metrics": {
+    "zscore_f1": 0.467741935483871,
+    "iforest_f1": 0.40437158469945356
+  },
+  "finished_at": "2026-11-01T03:59:09.520541+00:00"
+}

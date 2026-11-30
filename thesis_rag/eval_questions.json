@@ -1,0 +1,727 @@
+[
+  {
+    "id": "q01",
+    "question": "What is the CR1000XE and what role does it play in the local data acquisition system?",
+    "reference_answer": "The CR1000Xe is a Campbell Scientific datalogger. It measures analog and digital sensors, processes the readings, and stores data and program code in nonvolatile flash memory or on a microSD card. It is the logger in the local acquisition system.",
+    "key_facts": [
+      "CR1000Xe",
+      "Campbell Scientific",
+      "nonvolatile flash"
+    ],
+    "category": "hardware",
+    "answerable": true
+  },
+  {
+    "id": "q02",
+    "question": "How is the AVW200 vibrating wire interface used with the strain gauges?",
+    "reference_answer": "The AVW200 reads vibrating-wire strain gauges. It excites the wire with a swept-frequency signal, records the response, and uses a Fourier transform to find the resonant frequency in hertz.",
+    "key_facts": [
+      "AVW200",
+      "swept-frequency",
+      "Fourier"
+    ],
+    "category": "hardware",
+    "answerable": true
+  },
+  {
+    "id": "q03",
+    "question": "What does the AM16/32B multiplexer do in the hardware layout?",
+    "reference_answer": "The AM16/32B sits between the sensors and the AVW200 and switches channels with mechanical relays so one logger can read many gauges. This installation uses 4x16 mode, which adds 16 terminal pairs.",
+    "key_facts": [
+      "AM16/32B",
+      "mechanical relays",
+      "4x16"
+    ],
+    "category": "hardware",
+    "answerable": true
+  },
+  {
+    "id": "q04",
+    "question": "Describe the Geokon 4200 vibrating wire strain gauge.",
+    "reference_answer": "The Geokon 4200 is a vibrating-wire strain gauge made to be embedded in concrete. The standard model has a 153 mm gauge length. Strain changes the tension of a steel wire and therefore its resonant frequency.",
+    "key_facts": [
+      "Geokon",
+      "4200",
+      "153 mm"
+    ],
+    "category": "hardware",
+    "answerable": true
+  },
+  {
+    "id": "q05",
+    "question": "How does the feedforward autoencoder detect anomalies in strain data?",
+    "reference_answer": "The feedforward autoencoder compresses a window of strain and temperature into a smaller latent vector and reconstructs it. Training minimizes MSE. A point is anomalous when the reconstruction error is high.",
+    "key_facts": [
+      "autoencoder",
+      "reconstruction",
+      "MSE"
+    ],
+    "category": "methodology",
+    "answerable": true
+  },
+  {
+    "id": "q06",
+    "question": "How does the LSTM autoencoder differ from the feedforward model and what sequence lengths were used?",
+    "reference_answer": "The LSTM keeps a cell state controlled by a forget gate, an input gate, and an output gate, so it can use earlier timesteps. The feedforward model has no cell state. The LSTM autoencoder is trained on windows of 6 and 12 consecutive timesteps.",
+    "key_facts": [
+      "forget gate",
+      "6 and 12"
+    ],
+    "category": "methodology",
+    "answerable": true
+  },
+  {
+    "id": "q07",
+    "question": "What reconstruction results were reported for the U.S. Grant Bridge, including the sensor fault on sensor BU?",
+    "reference_answer": "Until about June 11, 2007, Sensor BU on the U.S. Grant Bridge follows the other gauges and the reconstruction matches it. After that the signal drops sharply, sometimes toward 830, and recovers on the next scan. The thesis calls this a vibrating-wire fault, such as a broken cable, not structural strain.",
+    "key_facts": [
+      "Sensor BU",
+      "June 11",
+      "broken cable"
+    ],
+    "category": "results",
+    "answerable": true
+  },
+  {
+    "id": "q08",
+    "question": "What was the effect of sequence length on the Ironton-Russell Bridge results?",
+    "reference_answer": "On Ironton-Russell Sensor 3, windows of 6, 12, 25, and 35 timesteps were compared. Lengths 6 and 12 follow the measured strain. Lengths 25 and 35 fall behind the measurement through the first half of the record.",
+    "key_facts": [
+      "6, 12, 25, and 35",
+      "Ironton"
+    ],
+    "category": "results",
+    "answerable": true
+  },
+  {
+    "id": "q09",
+    "question": "What training configuration was used for the anomaly detection models?",
+    "reference_answer": "Each strain channel has its own PyTorch model. Windows are scaled with a MinMax scaler fit on the training data. Optimization uses Adam and an MSE reconstruction loss, with 60 days of training and 15 days of testing.",
+    "key_facts": [
+      "Adam",
+      "MinMax",
+      "60-day"
+    ],
+    "category": "methodology",
+    "answerable": true
+  },
+  {
+    "id": "q10",
+    "question": "What future work does the thesis propose?",
+    "reference_answer": "The thesis proposes injecting known anomalies into the healthy Grant record to measure detection rate and false alarms, and removing temperature from the score, for example by training on temperature-adjusted strain.",
+    "key_facts": [
+      "temperature-adjusted strain",
+      "false alarms"
+    ],
+    "category": "methodology",
+    "answerable": true
+  },
+  {
+    "id": "q11",
+    "question": "What threshold multiplier was used on the U.S. Grant Bridge dataset?",
+    "reference_answer": "Multipliers 5 and 10 still marked anomalies on healthy U.S. Grant Bridge sensors. At 15, no anomalies were found, so 15 was kept.",
+    "key_facts": [
+      "no anomalies were found",
+      "U.S. Grant"
+    ],
+    "category": "results",
+    "answerable": true
+  },
+  {
+    "id": "q12",
+    "question": "What does the /api/plot-data endpoint return?",
+    "reference_answer": "The /api/plot-data endpoint takes a pier number and returns JSON timestamps with strain, temperature, battery voltage, and panel temperature. Failed readings stored as sentinels are replaced with null before they are plotted.",
+    "key_facts": [
+      "/api/plot-data",
+      "JSON",
+      "null"
+    ],
+    "category": "dashboard",
+    "answerable": true
+  },
+  {
+    "id": "q13",
+    "question": "Why does the thesis say visual bridge inspections are not enough?",
+    "reference_answer": "Conventional maintenance methods that de- pend on regular visual inspections tend to be labor-heavy, subjective, and inadequate for identifying early-stage or hidden structural damage.",
+    "key_facts": [
+      "visual inspection"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "eaf6a98f3b9e02fe5e9d78db4c9d32b5dd965eb1d34322799596f5e8479ce74c:0",
+    "parent_id": "eaf6a98f3b9e02fe5e9d78db4c9d32b5dd965eb1d34322799596f5e8479ce74c",
+    "source_heading": "1 INTRODUCTION 1.1 Background and Motivation"
+  },
+  {
+    "id": "q14",
+    "question": "How does today's traffic on the Brent Spence Bridge compare with the traffic it was designed for?",
+    "reference_answer": "Currently, the number of vehicles crossing the bridge daily is about 160,000 \u2013 almost twice its design capacity \u2013 and the bridge is considered functionally obsolete.",
+    "key_facts": [
+      "160,000"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "057eb3b346d8bd87af24fb95213bd5dfd1668d944729c57672430cfa30059eba:0",
+    "parent_id": "057eb3b346d8bd87af24fb95213bd5dfd1668d944729c57672430cfa30059eba",
+    "source_heading": "1 INTRODUCTION 1.2 Problem Statement"
+  },
+  {
+    "id": "q15",
+    "question": "Which four pieces do the cited reviews say an integrated bridge monitor needs?",
+    "reference_answer": "paper, a comprehensive review on bridge SHM techniques and applica- tions was carried out with respect to five key dimensions: sensor technologies, wireless transmission, data pre-processing, damage detection, and early warning systems.",
+    "key_facts": [
+      "early warning"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "51166d630f8b17afd93bfed39dd10e663a03ee8471f70039a1c4174ec478fc2c:0",
+    "parent_id": "51166d630f8b17afd93bfed39dd10e663a03ee8471f70039a1c4174ec478fc2c",
+    "source_heading": "2 LITERATURE SURVEY 2.1 Structural Health Monitoring Systems"
+  },
+  {
+    "id": "q16",
+    "question": "Why does the literature review favor vibrating-wire gauges for monitoring that runs for years?",
+    "reference_answer": "2.2 Sensor-Based Monitoring and Data Acquisition Vibrating wire strain gauges have emerged as the preferred sensor for civil infrastructure monitoring due to their stability and resistance to signal drift.",
+    "key_facts": [
+      "signal drift"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984:0",
+    "parent_id": "bf90e5ef405acc4292acd0cc58d36c4e943ba725e84ed3b324c1fed341bf7984",
+    "source_heading": "2 LITERATURE SURVEY 2.2 Sensor-Based Monitoring and Data Acquisition"
+  },
+  {
+    "id": "q17",
+    "question": "What alternative to wired monitoring does the review describe for spreading sensors across a bridge?",
+    "reference_answer": "2.3 Wireless Communication and Remote Monitor- ing WSN-based SHM is one such solution, which has come up as an economical alternative to wired SHM installations, with the advantage of low deployment and maintenance costs and also large scale distribution of sensors on bridge infrastructure.",
+    "key_facts": [
+      "WSN"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "1bb4bb956a2924f6730759964db6d01670c554732ece5ef797d9c9346e9f4d0d:0",
+    "parent_id": "1bb4bb956a2924f6730759964db6d01670c554732ece5ef797d9c9346e9f4d0d",
+    "source_heading": "2 LITERATURE SURVEY 2.3 Wireless Communication and Remote Monitor-"
+  },
+  {
+    "id": "q18",
+    "question": "Why does the literature review say a finite-element update is a poor fit for live monitoring?",
+    "reference_answer": "However, FE modelling and updating is a very time-consuming process and therefore it is difficult to achieve real-time condition monitoring of the bridge.",
+    "key_facts": [
+      "time-consuming"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e:0",
+    "parent_id": "7dfa8909596cdede2010d90e4548f3c753014d51f0b12fe8bf8b2926abe18a2e",
+    "source_heading": "2 LITERATURE SURVEY 2.4 Machine Learning and Deep Learning for Struc-"
+  },
+  {
+    "id": "q19",
+    "question": "Which four pieces make up the cabinet that logs the bridge?",
+    "reference_answer": "These components are kept inside a white box which will be mounted at the bridge.",
+    "key_facts": [
+      "white box"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594:0",
+    "parent_id": "e7892b34f120a8568bb055850f877818f161a89d27a16d60b64f4220d2eda594",
+    "source_heading": "3 HARDWARE 3.1 Local Data Acquisition System"
+  },
+  {
+    "id": "q20",
+    "question": "What Campbell logger stores the field measurements, and on what memory?",
+    "reference_answer": "It stores 13 data and program code in nonvolatile flash memory and/or a microSD card.",
+    "key_facts": [
+      "nonvolatile flash"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518:0",
+    "parent_id": "4d2626aaef0f7b1595e426b25ef2d2ca2dcd14e83afb931238c1d46d998da518",
+    "source_heading": "3 HARDWARE 3.1 Local Data Acquisition System 3.1.1 CR1000XE Datalogger"
+  },
+  {
+    "id": "q21",
+    "question": "What does the AVW200 do to a vibrating wire before it reports a frequency?",
+    "reference_answer": "Vibrating wire sensors are extensively employed in the fields of structures, hydraulics, and geotechnics because of theirstability.[27] Measurement of resonant frequency within the vibrating wire sensor using the AVW200 consists of the following steps: First, excitation of the taut wire in the vibrating wire sensor is carried out by the AVW200 using a swept-frequency excitation signal.",
+    "key_facts": [
+      "swept-frequency"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849:0",
+    "parent_id": "6bcf6988e59a8e8b6cd0512b98919b8538f7581b35ea65fb15e5f5b195d2f849",
+    "source_heading": "3 HARDWARE 3.1 Local Data Acquisition System 3.1.2 AVW200 Vibrating Wire Interface"
+  },
+  {
+    "id": "q22",
+    "question": "What switching mode does this project use on the multiplexer?",
+    "reference_answer": "While in the 4x16 mode, the multiplexer will add 16 terminal pairs, each con- taining 4 terminals.",
+    "key_facts": [
+      "4x16"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "609ddd84653986345c5979a9d95b0640cd4d4b4456b8ab5d54f5775eae48b57a:0",
+    "parent_id": "609ddd84653986345c5979a9d95b0640cd4d4b4456b8ab5d54f5775eae48b57a",
+    "source_heading": "3 HARDWARE 3.1 Local Data Acquisition System 3.1.3 AM16/32B Multiplexer"
+  },
+  {
+    "id": "q23",
+    "question": "How long is the standard Geokon 4200 gauge?",
+    "reference_answer": "The Model 4200 (standard) has 153 mm gauge length and 1\u00b5\u03b5sensitivity and is generally used for making strain measurements in foundation, pile, bridge, dam, tunnel lining, etc.[30].",
+    "key_facts": [
+      "153 mm"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d:0",
+    "parent_id": "4e34bce25f9cc852506a5e88bf17f907aa4d08836c5bd431a89bb71397892f7d",
+    "source_heading": "3 HARDWARE 3.1 Local Data Acquisition System 3.1.4 Geokon 4200 Vibrating Wire Strain Gauge"
+  },
+  {
+    "id": "q24",
+    "question": "How does the logger talk to the vibrating-wire interface?",
+    "reference_answer": "3.2.1 Datalogger-AVW200-Muliplexer-Sensor Connections CommunicationbetweentheAVW200vibratingwireanalyzermodulesandtheCR1000XE datalogger occurs through RS-232 serial communication via the control terminals of the CR1000XE.",
+    "key_facts": [
+      "RS-232"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8:0",
+    "parent_id": "9c885250ee7f257ad46dfbb53ea223bcb8cbecef21a57a64eaa5f2437a21c5e8",
+    "source_heading": "3 HARDWARE 3.2 Hardware Layout and Connections 3.2.1 Datalogger-AVW200-Muliplexer-Sensor Connections"
+  },
+  {
+    "id": "q25",
+    "question": "What program runs on the logger to scan the gauges?",
+    "reference_answer": "3.2.2 Loggernet CRBasic Code The CRBasic program for the CR1000XE has been created using LoggerNet software package of Campbell Scientific, namely CRBasic Editor and Short Cut programming tools.",
+    "key_facts": [
+      "CRBasic editor"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1:0",
+    "parent_id": "2a27079a76ada9770a966076fd593e5470163313cee45702fe95ed4432523ee1",
+    "source_heading": "3 HARDWARE 3.2 Hardware Layout and Connections 3.2.2 Loggernet CRBasic Code"
+  },
+  {
+    "id": "q26",
+    "question": "Which battery pack was used in the field endurance test, and how fast was the scan?",
+    "reference_answer": "The experiment showed that after starting the system with the fully charged PS150 battery, it could run for one week before being depleted, thus setting the baseline value of the power autonomy of the system with the configured scan interval.",
+    "key_facts": [
+      "PS150"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "31738a30def708c668eefc9a4b2e77a482a091dedbb0443f5421fc3b181c52b9:0",
+    "parent_id": "31738a30def708c668eefc9a4b2e77a482a091dedbb0443f5421fc3b181c52b9",
+    "source_heading": "3 HARDWARE 3.2 Hardware Layout and Connections 3.2.3 Battery life and Diagnostics"
+  },
+  {
+    "id": "q27",
+    "question": "What went wrong when the AVW200 and the logger were first wired together?",
+    "reference_answer": "Use of older firmware results in the AVW200 getting into an undefined state after continued operation and sending NaN values to the datalogger despite being powered.",
+    "key_facts": [
+      "undefined state"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "f7b26b3e9ad557b92be7e73e6b7045c178586f5bc769ac8e1fe37859cbc27585:0",
+    "parent_id": "f7b26b3e9ad557b92be7e73e6b7045c178586f5bc769ac8e1fe37859cbc27585",
+    "source_heading": "3 HARDWARE 3.3 Hardware Application Notes 3.3.1 Setup Issues (AVW200, CR1000X)"
+  },
+  {
+    "id": "q28",
+    "question": "How are the logger files collected from the field cabinet?",
+    "reference_answer": "3.3.2 Data Storage and Field Data Collection from Loggernet The data from each bridge site is stored in the memory of the CR1000XE data logger.",
+    "key_facts": [
+      "Loggernet"
+    ],
+    "category": "hardware",
+    "answerable": true,
+    "source_chunk_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b:0",
+    "parent_id": "b45f20eacef28d146414a63e8568dc2d882f7e86584712d279ae3ef9a42d8f0b",
+    "source_heading": "3 HARDWARE 3.3 Hardware Application Notes 3.3.2 Data Storage and Field Data Collection from Loggernet"
+  },
+  {
+    "id": "q29",
+    "question": "What sits in front of the React app on the university server?",
+    "reference_answer": "University server (Docker Compose) User web browser nginx reverse proxy port 3000 React frontend port 3001 (Monitor, Home, About, Resources, Contact) Flask backend REST API /api/plot-data MySQL database brent_db1 HTTPS pages /api (JSON) SQL Figure 4.1: Architecture of the web platform.",
+    "key_facts": [
+      "nginx"
+    ],
+    "category": "dashboard",
+    "answerable": true,
+    "source_chunk_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a:0",
+    "parent_id": "8bebc3ddd90f217750ebecd38df88fd44c51d8fcacc99858677ef9e25684ea1a",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.1 Graphical User Interface (GUI)"
+  },
+  {
+    "id": "q30",
+    "question": "Which front-end library draws the monitoring pages?",
+    "reference_answer": "The application uses React Router v6 for client-side routing, mapping URL paths to their corresponding page components.",
+    "key_facts": [
+      "react router"
+    ],
+    "category": "dashboard",
+    "answerable": true,
+    "source_chunk_id": "a1f8be7beee27f21c07214936411df97315bd166e17ce921b6084d219d13a855:0",
+    "parent_id": "a1f8be7beee27f21c07214936411df97315bd166e17ce921b6084d219d13a855",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.1 Graphical User Interface (GUI) 4.1.1 Frontend Architecture"
+  },
+  {
+    "id": "q31",
+    "question": "How many structure locations can the monitor dropdown select?",
+    "reference_answer": "It presents a dropdown selector allowing users to choose from eight monitoring locations on the bridge: End Pier 1, End Pier 4, Upper Superstructure, Lower Superstructure, Pylon 2 Left Leg, Pylon 2 Right Leg, Pylon 3 Left Leg, and Pylon 3 Right Leg.",
+    "key_facts": [
+      "eight monitoring locations"
+    ],
+    "category": "dashboard",
+    "answerable": true,
+    "source_chunk_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a:0",
+    "parent_id": "e197570506bfa1113e90ff53085f5e3508dfd49f768a52268c9ab4ec4dadfc9a",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.1 Graphical User Interface (GUI) 4.1.2 Display and Visualization Scheme"
+  },
+  {
+    "id": "q32",
+    "question": "Which public pages does the site expose besides the monitor?",
+    "reference_answer": "\u2022ContactUs-ContactdetailsfortheUCIIteamofresearchersincludingDr.",
+    "key_facts": [
+      "Contact"
+    ],
+    "category": "dashboard",
+    "answerable": true,
+    "source_chunk_id": "c14cc45ebb42723d0c0a01d822cc2ed1644adb384b82d13e3abcb20ebda58662:0",
+    "parent_id": "c14cc45ebb42723d0c0a01d822cc2ed1644adb384b82d13e3abcb20ebda58662",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.1 Graphical User Interface (GUI) 4.1.3 User Interaction and Features"
+  },
+  {
+    "id": "q33",
+    "question": "What does the plot endpoint return when a gauge reading failed?",
+    "reference_answer": "The main endpoint is/api/plot-data.",
+    "key_facts": [
+      "/api/plot-data"
+    ],
+    "category": "dashboard",
+    "answerable": true,
+    "source_chunk_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec:0",
+    "parent_id": "403a47a83b50f10028e147eb66a8286b2d6ca4a1e49c9540644c109fc4061dec",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.2 Backend Services 4.2.1 Data Processing APIs"
+  },
+  {
+    "id": "q34",
+    "question": "Where do the CSV files go before the website can plot them?",
+    "reference_answer": "Prior to loading in the database, the files go through a ETL (Extract, Transform, Load) process.",
+    "key_facts": [
+      "extract, transform, load"
+    ],
+    "category": "dashboard",
+    "answerable": true,
+    "source_chunk_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90:0",
+    "parent_id": "d77f39a340fa667f742ffc539879b4ee0e05f616049e1c5ea842c62a46fc8d90",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.2 Backend Services 4.2.2 Data Ingestion Pipeline"
+  },
+  {
+    "id": "q35",
+    "question": "How is strain storage split across the piers?",
+    "reference_answer": "The data previously collected from ironton bridge is currently placed at position of pier 1 and pier 4 in the website.",
+    "key_facts": [
+      "pier 1 and pier 4"
+    ],
+    "category": "dashboard",
+    "answerable": true,
+    "source_chunk_id": "15b7d6cc101d99b64d69942894bf40dd879bc012bad4c752732a7d7909ead05b:0",
+    "parent_id": "15b7d6cc101d99b64d69942894bf40dd879bc012bad4c752732a7d7909ead05b",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.2 Backend Services 4.2.3 Database Schema and Design"
+  },
+  {
+    "id": "q36",
+    "question": "Why were autoencoders chosen instead of a classifier that needs labeled damage?",
+    "reference_answer": "There is no labeled data related to abnormal behaviour for the bridge, thus, an unsupervised method has to be used: the models detect abnormal behavior based on the input data Two unsupervised deep learning methods have been used: the feedforward autoen- coder and the LSTM autoencoder.",
+    "key_facts": [
+      "unsupervised"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555:0",
+    "parent_id": "d944dac57e03ba2ce66a2d41d19128be29b2ecf0052737420918183e73271555",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.1 Overview and Model Selection"
+  },
+  {
+    "id": "q37",
+    "question": "What loss does the feedforward autoencoder minimize?",
+    "reference_answer": "The network is trained in order to reduce the error of reconstruction of the input by using MSE as the cost function [36, 24]: LFF = 1 n n\u2211\ufe02 i=1 (xi \u2212\u02c6xi)2 (4.2) As described in the overview, anomalous inputs produce a higher reconstruction error [24].",
+    "key_facts": [
+      "MSE"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1:0",
+    "parent_id": "db24eed916b793855d88f487fa7e6eaac75a89013d15a76ea9294f2fbd07dbb1",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.2 Feedforward Autoencoder"
+  },
+  {
+    "id": "q38",
+    "question": "Which gate lets the LSTM discard part of its previous cell state?",
+    "reference_answer": "In contrast to feed-forward networks, LSTMs keep an internal cell statect that either keeps or discards information with the help of three gates: the forget gateft, the input gatei t, and the output gateot [35].",
+    "key_facts": [
+      "forget gate"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087:0",
+    "parent_id": "113a9bf1add0c426960606c0c9c6486e34132605d71b9038741c62738b8db087",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.3 LSTM Autoencoder"
+  },
+  {
+    "id": "q39",
+    "question": "Which threshold multiplier left the healthy Grant gauges unmarked?",
+    "reference_answer": "For\u03bb= 15no anomalies were found 41 on healthy sensors, so\u03bb= 15was chosen for further experiments as it did not have any red crosses.",
+    "key_facts": [
+      "no anomalies were found"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842:0",
+    "parent_id": "bb0ea79c5eead912d1d8c740638d06f69738611b6213dcaf72c10c8d2334e842",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.4 Reason for choosing\u03bb= 15"
+  },
+  {
+    "id": "q40",
+    "question": "How is the LSTM encoder stacked relative to the feedforward net?",
+    "reference_answer": "The encoder is a single layer LSTM whose hidden size isdh = 24.",
+    "key_facts": [
+      "single layer lstm"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87:0",
+    "parent_id": "6fdec978b575fe55a558e5d31c0865b379303b8974ca4e1d9a2feee8ee4d9c87",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.5 LSTM Architecture"
+  },
+  {
+    "id": "q41",
+    "question": "How does the LSTM decoder turn its hidden state back into strain and temperature?",
+    "reference_answer": "A linear layer maps each 24-dimensional decoder output back to strain and temperature.",
+    "key_facts": [
+      "linear layer"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "999fa3219dcce7c66517d62a1012927075db9bbb0b86a8838bafa27f3e4f7bb9:0",
+    "parent_id": "999fa3219dcce7c66517d62a1012927075db9bbb0b86a8838bafa27f3e4f7bb9",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.6 Decoder Design"
+  },
+  {
+    "id": "q42",
+    "question": "Which optimizer fits both autoencoders?",
+    "reference_answer": "Both models are optimized using the Adam optimizer with an MSE reconstruction loss function.",
+    "key_facts": [
+      "Adam"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16:0",
+    "parent_id": "95ec55b2d968c1b7b1c381bd5269450dd1607e0ba7f4cead8248e8e60fa17a16",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.7 Model Training and Configuration"
+  },
+  {
+    "id": "q43",
+    "question": "Why is a single odd reading not treated as a damage event?",
+    "reference_answer": "4.3.8 Event Persistence To avoid continuous flagging of the same anomaly, flagged windows are grouped into events.",
+    "key_facts": [
+      "persistence"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "fcf283fc99f027869bf70d8581d4e67edc042cceecf34b4cd0ab2bd0ab760eb0:0",
+    "parent_id": "fcf283fc99f027869bf70d8581d4e67edc042cceecf34b4cd0ab2bd0ab760eb0",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.8 Event Persistence"
+  },
+  {
+    "id": "q44",
+    "question": "Which window lengths were tried on the Ironton sensor?",
+    "reference_answer": "Different lengths of 6, 12, 25, and 35 timesteps were evaluated for Sensor 3 of Ironton- Russel Bridge.",
+    "key_facts": [
+      "6, 12, 25, and 35"
+    ],
+    "category": "results",
+    "answerable": true,
+    "source_chunk_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0:0",
+    "parent_id": "4389d825808200dca6a3f56da056b7016eade04ac30218844c3ce942ac841aa0",
+    "source_heading": "4 SOFTWARE SYSTEM OVERVIEW 4.3 Machine Learning Models 4.3.9 Effect of Sequence Length"
+  },
+  {
+    "id": "q45",
+    "question": "What months does the U.S. Grant Bridge record cover?",
+    "reference_answer": "Grant Bridge dataset spans from March to mid-June 2007.",
+    "key_facts": [
+      "mid-june"
+    ],
+    "category": "results",
+    "answerable": true,
+    "source_chunk_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c:0",
+    "parent_id": "267fb8f346fd2e5edf71d7a5bf46bd1f7d2aa1b54dd950422e6353be4db7fa2c",
+    "source_heading": "5 Results and Outputs 5.1 U.S. Grant Bridge"
+  },
+  {
+    "id": "q46",
+    "question": "Which Grant gauge varies the most from one reading to the next?",
+    "reference_answer": "The reconstruction is highly consistent with the recorded signal both before and after this transition, having matched the time and magnitude of daily peaks precisely.(Figure 5.1) Sensor W shows the greatest variability among the three sensors.",
+    "key_facts": [
+      "Sensor W",
+      "greatest variability"
+    ],
+    "category": "results",
+    "answerable": true,
+    "source_chunk_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5:0",
+    "parent_id": "2e7d80b8d5f333c219a65f4ddaffe57f0b88328c303281e90aad6b8103cfe9d5",
+    "source_heading": "5 Results and Outputs 5.1 U.S. Grant Bridge 5.1.1 Reconstruction Results"
+  },
+  {
+    "id": "q47",
+    "question": "What does the thesis conclude about the June drops on Sensor BU?",
+    "reference_answer": "5.1.2 Sensor Fault on Sensor DU Between March and early June 2007, Sensor BU acts similarly to the rest of the US Grant (USG) gauges.",
+    "key_facts": [
+      "Sensor BU"
+    ],
+    "category": "results",
+    "answerable": true,
+    "source_chunk_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b:0",
+    "parent_id": "d9fcc58286c0d59c6bbf2ffbc65897545fcf7e6dda9b89d343280a492d8d1f7b",
+    "source_heading": "5 Results and Outputs 5.1 U.S. Grant Bridge 5.1.2 Sensor Fault on Sensor DU"
+  },
+  {
+    "id": "q48",
+    "question": "Which bridge's construction log is used as the real-event check?",
+    "reference_answer": "5.2 Ironton-Russell Bridge The second data set is from the Ironton-Russell Bridge while it was under construction.",
+    "key_facts": [
+      "under construction"
+    ],
+    "category": "results",
+    "answerable": true,
+    "source_chunk_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876:0",
+    "parent_id": "80b2e647c5f22367887aacb4c608fd984edf236dd7a4a857b93cc3cc010ae876",
+    "source_heading": "5 Results and Outputs 5.2 Ironton-Russell Bridge"
+  },
+  {
+    "id": "q49",
+    "question": "What does the thesis show for segment B27 during the construction window?",
+    "reference_answer": "Comparison between the sensors.Table 5.1 provides summary of events for three B27 gauges for each period.",
+    "key_facts": [
+      "B27"
+    ],
+    "category": "results",
+    "answerable": true,
+    "source_chunk_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0:0",
+    "parent_id": "ee606fa1c97d1c990fe45bcf938d971df81c226144f8f0f6d561d85307b7f4d0",
+    "source_heading": "5 Results and Outputs 5.2 Ironton-Russell Bridge 5.2.1 Results by Sensor"
+  },
+  {
+    "id": "q50",
+    "question": "Which two bridges were used to test the LSTM autoencoder?",
+    "reference_answer": "1.It takes only a small model.The one-layer LSTM autoencoder, with a hidden dimension of 24 and 7,538 parameters, separately trained on each sensor, accurately reconstructs the strain cycle daily and seasonally.",
+    "key_facts": [
+      "7,538"
+    ],
+    "category": "results",
+    "answerable": true,
+    "source_chunk_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e:0",
+    "parent_id": "0121d965263ae67c2303af37c07faaf049fb700fa8be237bd80281a2afa23f7e",
+    "source_heading": "6 Conclusions and Future work 6.1 Conclusions"
+  },
+  {
+    "id": "q51",
+    "question": "What synthetic test does the thesis say should be run on the clean Grant record?",
+    "reference_answer": "Known steps, spikes, slow changes and dropouts can be in- jected into the clean record, and the detector applied to the corrupted record.",
+    "key_facts": [
+      "clean record"
+    ],
+    "category": "methodology",
+    "answerable": true,
+    "source_chunk_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779:0",
+    "parent_id": "a042406691fa65b3ed830f9dd509414ee14a1a21312d89ea25c48091f1b4e779",
+    "source_heading": "6 Conclusions and Future work 6.2 Future Work"
+  },
+  {
+    "id": "q52",
+    "question": "Which two bridges does the results chapter score with the final LSTM?",
+    "reference_answer": "Chapter 5 Results and Outputs This section talks about results of our final LSTM model on Data from two different bridges; US grant bridge and Ironton-Russell bridge.",
+    "key_facts": [
+      "two different bridges"
+    ],
+    "category": "results",
+    "answerable": true,
+    "source_chunk_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6:0",
+    "parent_id": "30b657ab68bcb74ae79b1fa489b7320e9d153802386a61d03e27e4d280bc73b6",
+    "source_heading": "5 Results and Outputs"
+  },
+  {
+    "id": "q53",
+    "question": "What is the OPRBI sensor, and where is it mounted on this bridge?",
+    "reference_answer": "OPRBI does not appear in the thesis.",
+    "key_facts": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q54",
+    "question": "How many lanes does the Akashi Kaikyo Bridge carry?",
+    "reference_answer": "That bridge is not in the thesis.",
+    "key_facts": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q55",
+    "question": "What caisson depth was used for the Brooklyn Bridge towers?",
+    "reference_answer": "The Brooklyn Bridge is not discussed.",
+    "key_facts": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q56",
+    "question": "What yield strength of steel was specified for the Millau Viaduct deck?",
+    "reference_answer": "The Millau Viaduct is not in the thesis.",
+    "key_facts": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q57",
+    "question": "What are the axle-load factors in Eurocode traffic model LM1?",
+    "reference_answer": "Eurocode load models are not in the thesis.",
+    "key_facts": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q58",
+    "question": "How many attention heads did Vaswani use in the Transformer, and where is that model applied here?",
+    "reference_answer": "The thesis does not use a Transformer.",
+    "key_facts": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q59",
+    "question": "What is the current street price of a Campbell CR1000XE?",
+    "reference_answer": "No price is given.",
+    "key_facts": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q60",
+    "question": "When was the Golden Gate Bridge main cable last replaced?",
+    "reference_answer": "The Golden Gate Bridge is not in the thesis.",
+    "key_facts": [],
+    "category": "out_of_scope",
+    "answerable": false
+  }
+]

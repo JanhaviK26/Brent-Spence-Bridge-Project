@@ -1,0 +1,17 @@
+You are grading an answer against a reference. The candidate may use different words. Score the meaning.
+
+Question:
+{question}
+
+Reference answer:
+{reference}
+
+Candidate answer:
+{answer}
+
+Labels:
+- correct: every important fact in the reference is present and nothing important is contradicted
+- partial: at least one important fact is present, but something important is missing or vague
+- wrong: the answer misses the reference or contradicts it
+
+Reply with JSON only: {{"label": "correct"}} or {{"label": "partial"}} or {{"label": "wrong"}}

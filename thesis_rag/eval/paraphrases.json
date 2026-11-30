@@ -1,0 +1,42 @@
+{
+  "q01": [
+    "Which Campbell device records the sensor measurements in the field cabinet?",
+    "What stores the analog and digital readings for the on-site acquisition setup?"
+  ],
+  "q02": [
+    "How does the vibrating-wire module get a frequency out of a strain gauge?",
+    "What steps turn a gauge wire's vibration into a frequency reading?"
+  ],
+  "q03": [
+    "Why is a channel switcher placed between the gauges and the vibrating-wire module?",
+    "How can one logger read many gauges without a wire for every channel?"
+  ],
+  "q04": [
+    "What kind of embeddable gauge measures strain from a tensioned wire?",
+    "Describe the concrete-embedment gauge that behaves like a guitar string."
+  ],
+  "q05": [
+    "How can a network that rebuilds its input flag unusual strain?",
+    "What error does the feedforward model use to decide a reading is unusual?"
+  ],
+  "q06": [
+    "What does the recurrent model keep that the plain feedforward net does not, and how long are its windows?",
+    "Why can the sequence model use earlier readings, and which window sizes were trained?"
+  ],
+  "q07": [
+    "What happened to the Grant gauge that started dropping out in June 2007?",
+    "Was the sharp one-scan drop on the Grant bridge a structural change?"
+  ],
+  "q08": [
+    "Did longer input windows help or hurt reconstruction on the Ironton sensor?",
+    "Which window sizes tracked Ironton strain, and which ones lagged?"
+  ],
+  "q09": [
+    "Which optimizer, scaler, and train/test lengths were used for the autoencoders?",
+    "How was each gauge's model fit, including the holdout used for the threshold?"
+  ],
+  "q10": [
+    "What experiments does the closing chapter say should be done next?",
+    "How does the thesis suggest testing the detector without construction events?"
+  ]
+}
