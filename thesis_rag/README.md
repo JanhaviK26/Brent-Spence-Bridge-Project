@@ -7,7 +7,7 @@ Offline Q&A over the master’s thesis on a MacBook Air (Apple Silicon).
 
 - Parses LaTeX chapter files under `./thesis/` (via `\input` / `\include` in `main.tex`) **or** the PDF in `THESIS_PDF`. Ingest does not choose a file. Set it to the final thesis, then run `python ingest.py`, which prints that file's name, page count, and modified time.
 - Drops acknowledgements, bibliography/references, and any heading listed in `EXCLUDED_SECTION_TITLES` (the references list and the CRBasic appendix). Figure, table, and table-of-contents lines are not section headings. PDF line breaks are joined inside chunks.
-- Embeds child chunks (~300 words, 60-word overlap) and returns the parent subsection to the LLM. Tables, equations, and listings stay unsplit. `/triage` retrieves with hybrid rerank. The Streamlit app uses its own hybrid.
+- Embeds child chunks (~300 words, 60-word overlap) and returns the parent subsection to the LLM. Tables, equations, and listings stay unsplit. `/chatbot` retrieves with hybrid rerank. The Streamlit app uses its own hybrid.
 - Optional **contextual prefixes** (`USE_CONTEXTUAL_PREFIX`, default off) generated with `llama3.2:3b` and cached in `storage/context_cache.json`.
 
 ## 1. Ollama (already installed)
@@ -112,11 +112,11 @@ python eval/score_human.py
 python eval/run_eval.py --production
 ```
 
-`THESIS_PDF` is the only file ingest will index. `RETRIEVER` is `hybrid_rerank` or `dense` (default `hybrid_rerank`) and is what `/triage` uses. `MAX_PARENT_WORDS` is unset, so long parents stay whole. `--latency` times one warm-up pass and then three passes, and records p50/p95 for retrieval, rerank, and the total. `--generate` calls `llama3.2:3b` at temperature 0 with a fixed seed and writes `eval/human_grading.csv`. A filled `correct` value is kept when the new answer text is identical; otherwise that grade is cleared. Fill the `correct` column, then run `score_human.py`. Blank rows are skipped. `--production` sends all 60 questions to the local Flask `/triage/chat` endpoint and checks that its passage ids match eval `hybrid_rerank`.
+`THESIS_PDF` is the only file ingest will index. `RETRIEVER` is `hybrid_rerank` or `dense` (default `hybrid_rerank`) and is what `/chatbot` uses. `MAX_PARENT_WORDS` is unset, so long parents stay whole. `--latency` times one warm-up pass and then three passes, and records p50/p95 for retrieval, rerank, and the total. `--generate` calls `llama3.2:3b` at temperature 0 with a fixed seed and writes `eval/human_grading.csv`. A filled `correct` value is kept when the new answer text is identical; otherwise that grade is cleared. Fill the `correct` column, then run `score_human.py`. Blank rows are skipped. `--production` sends all 60 questions to the local Flask `/chatbot/chat` endpoint and checks that its passage ids match eval `hybrid_rerank`.
 
 ## Agent
 
-The ReAct agent answers from saved detector outputs and the thesis index. It does not run the LSTM. `/triage/chat`, its prompt, and its retriever are unchanged.
+The ReAct agent answers from saved detector outputs and the thesis index. It does not run the LSTM. `/chatbot/chat`, its prompt, and its retriever are unchanged.
 
 ```
 question
@@ -129,8 +129,8 @@ question
        search_thesis          (eval hybrid_rerank)
        risk_score             (rule-based weights in config.py)
   -> agent node, until an answer or AGENT_MAX_STEPS (default 6)
-POST /triage/agent   only if AGENT_ENABLED=true
-POST /triage/chat    unchanged
+POST /chatbot/agent   only if AGENT_ENABLED=true
+POST /chatbot/chat    unchanged
 ```
 
 Readings: `data/endpier1/dataaaa1.csv` (U.S. Grant) and `data/endpier4/B27.csv` (Ironton-Russell, MUX columns renamed to Strain/TT). Anomalies: `results/model_comparison_windows.csv`, variants `lstm_new_threshold` (default), `lstm_old_threshold`, `feedforward`, `isolation_forest`. B27 peak test MSE and the error/threshold ratio come from `results/b27_artifacts/b27/2mo_15d/Strain*/window_*.json`. Construction: `results/construction_log.csv`, and every result says it was read from a chart, not an official schedule.
@@ -157,7 +157,7 @@ AGENT_ENABLED=true python agent_react_once.py <<'EOF'
 EOF
 ```
 
-`POST /triage/agent` with `{"message": "..."}` returns `answer` and `trace`. It stays off until `AGENT_ENABLED=true`. Runs are appended to `agent/run_log.jsonl`.
+`POST /chatbot/agent` with `{"message": "..."}` returns `answer` and `trace`. It stays off until `AGENT_ENABLED=true`. Runs are appended to `agent/run_log.jsonl`.
 
 ## Layout
 
@@ -171,4 +171,4 @@ EOF
 | `rag.py` | retrieve + generate |
 | `app.py` | Streamlit |
 | `eval.py` | recall / keywords |
-| `eval/retrievers.py` | eval and `/triage` retrieval, including hybrid rerank |
+| `eval/retrievers.py` | eval and `/chatbot` retrieval, including hybrid rerank |

@@ -24,7 +24,7 @@ THESIS_UPLOAD_DIRS = [THESIS_UPLOAD_DIR, *[p for p in _DEFAULT_UPLOADS if p != T
 # Absolute path, or a path relative to the repo root.
 THESIS_PDF = os.environ.get("THESIS_PDF", "").strip()
 
-# Eval retriever used by /triage. "dense" skips the cross-encoder.
+# Eval retriever used by /chatbot. "dense" skips the cross-encoder.
 RETRIEVER = os.environ.get("RETRIEVER", "hybrid_rerank").strip() or "hybrid_rerank"
 
 # When set to an integer, parents longer than this are split. None leaves them whole.
@@ -142,7 +142,7 @@ SYSTEM_PROMPT = (
 LLM_TEMPERATURE = 0.1
 LLM_NUM_CTX = 4096  # keep modest for 8–16 GB unified memory
 
-# ReAct agent. Off until AGENT_ENABLED is set. Does not change /triage/chat.
+# ReAct agent. Off until AGENT_ENABLED is set. Does not change /chatbot/chat.
 AGENT_ENABLED = os.environ.get("AGENT_ENABLED", "false").strip().lower() in {"1", "true", "yes"}
 AGENT_MODEL = os.environ.get("AGENT_MODEL", "qwen2.5:7b")
 AGENT_MAX_STEPS = int(os.environ.get("AGENT_MAX_STEPS", "6"))

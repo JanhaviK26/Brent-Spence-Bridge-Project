@@ -581,7 +581,7 @@ def run_one(mode: str, args, questions, paraphrases, corpus, store) -> Path:
 
 
 def run_production(questions: List[dict], k: int, rerank_model: str) -> None:
-    """Send every question through Flask /triage/chat and compare passage ids."""
+    """Send every question through Flask /chatbot/chat and compare passage ids."""
     import os
     import urllib.error
     import urllib.request
@@ -595,7 +595,7 @@ def run_production(questions: List[dict], k: int, rerank_model: str) -> None:
     def post(question: str) -> Dict[str, Any]:
         body = json.dumps({"message": question}).encode("utf-8")
         req = urllib.request.Request(
-            base + "/triage/chat",
+            base + "/chatbot/chat",
             data=body,
             headers={"Content-Type": "application/json"},
         )
@@ -605,7 +605,7 @@ def run_production(questions: List[dict], k: int, rerank_model: str) -> None:
     try:
         post(questions[0]["question"])
     except Exception as exc:
-        print(f"production check could not reach {base}/triage/chat ({exc})")
+        print(f"production check could not reach {base}/chatbot/chat ({exc})")
         return
     times: List[float] = []
     mismatches = []
@@ -633,7 +633,7 @@ def run_production(questions: List[dict], k: int, rerank_model: str) -> None:
                 }
             )
     payload = {
-        "endpoint": base + "/triage/chat",
+        "endpoint": base + "/chatbot/chat",
         "n": len(questions),
         "warmup_excluded": 1,
         "mismatches": mismatches,
@@ -691,7 +691,7 @@ def main() -> None:
     parser.add_argument(
         "--production",
         action="store_true",
-        help="Send every question to the local Flask /triage/chat and compare passage ids.",
+        help="Send every question to the local Flask /chatbot/chat and compare passage ids.",
     )
     args = parser.parse_args()
 

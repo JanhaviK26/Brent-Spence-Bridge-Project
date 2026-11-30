@@ -3278,8 +3278,8 @@ def b27_regime_rolling():
         return jsonify({'error': str(e)}), 500
 
 
-# --- Triage chat agent (RAG + tools over existing results; no model retrain) ---
-@app.route('/triage/health', methods=['GET'])
+# --- Chatbot (RAG + tools over existing results; no model retrain) ---
+@app.route('/chatbot/health', methods=['GET'])
 def triage_health():
     try:
         from triage.agent import list_thesis_documents, _venv_ready
@@ -3325,7 +3325,7 @@ def triage_health():
         return jsonify({'error': str(e)}), 500
 
 
-@app.route('/triage/seed', methods=['POST', 'GET'])
+@app.route('/chatbot/seed', methods=['POST', 'GET'])
 def triage_seed():
     try:
         from triage.agent import list_thesis_documents, _venv_ready
@@ -3340,7 +3340,7 @@ def triage_seed():
         return jsonify({'error': str(e)}), 500
 
 
-@app.route('/triage/documents', methods=['GET'])
+@app.route('/chatbot/documents', methods=['GET'])
 def triage_documents():
     try:
         from triage.agent import list_thesis_documents
@@ -3349,18 +3349,18 @@ def triage_documents():
         return jsonify({'error': str(e)}), 500
 
 
-@app.route('/triage/upload', methods=['POST'])
+@app.route('/chatbot/upload', methods=['POST'])
 def triage_upload():
     try:
         return jsonify({
-            'error': 'Uploads are disabled. Triage uses the frozen local thesis index only.',
+            'error': 'Uploads are disabled. The chatbot uses the frozen local thesis index only.',
         }), 400
     except Exception as e:
         logger.error(f'triage_upload: {e}')
         return jsonify({'error': str(e)}), 500
 
 
-@app.route('/triage/chat', methods=['POST'])
+@app.route('/chatbot/chat', methods=['POST'])
 def triage_chat():
     try:
         from triage.agent import run_triage_chat
@@ -3375,9 +3375,9 @@ def triage_chat():
         return jsonify({'error': str(e)}), 500
 
 
-@app.route('/triage/agent', methods=['POST'])
+@app.route('/chatbot/agent', methods=['POST'])
 def triage_agent():
-    """ReAct agent over saved detector outputs. /triage/chat is unchanged."""
+    """ReAct agent over saved detector outputs. /chatbot/chat is unchanged."""
     enabled = os.environ.get('AGENT_ENABLED', 'false').strip().lower() in {'1', 'true', 'yes'}
     if not enabled:
         return jsonify({

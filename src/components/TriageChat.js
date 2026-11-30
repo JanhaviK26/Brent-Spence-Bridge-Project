@@ -41,8 +41,8 @@ const TriageChat = () => {
     (async () => {
       try {
         const [h, d] = await Promise.all([
-          axios.get('/api/triage/health'),
-          axios.get('/api/triage/documents'),
+          axios.get('/api/chatbot/health'),
+          axios.get('/api/chatbot/documents'),
         ]);
         if (!cancelled) {
           setStatus(h.data);
@@ -72,7 +72,7 @@ const TriageChat = () => {
     setBusy(true);
     try {
       const { data } = await axios.post(
-        '/api/triage/chat',
+        '/api/chatbot/chat',
         { message },
         { timeout: 180000 },
       );
@@ -101,7 +101,7 @@ const TriageChat = () => {
   return (
     <Box sx={{ maxWidth: 1100, mx: 'auto', mt: '5.5rem', px: 2, pb: 4 }}>
       <Typography variant="h4" sx={{ fontWeight: 600, color: '#2c3e50', mb: 0.5 }}>
-        Triage Chat
+        Chatbot
       </Typography>
       <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
         Local thesis RAG — llama3.2:3b, nomic-embed-text, 300-word children / 60-word

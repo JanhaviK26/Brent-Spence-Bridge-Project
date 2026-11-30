@@ -192,7 +192,7 @@ def shared_reranker(model_name: str = DEFAULT_RERANK_MODEL) -> Optional[CrossEnc
 
 
 def configured_retrieve(query: str, k: int = 5, mode: Optional[str] = None) -> Dict[str, Any]:
-    """The retriever /triage and the eval share. RETRIEVER selects the mode."""
+    """The retriever /chatbot and the eval share. RETRIEVER selects the mode."""
     from config import RETRIEVER
 
     chosen = mode or RETRIEVER

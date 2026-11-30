@@ -90,7 +90,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # Local LLM for triage chat (llama3.1). Pull models once (Docker DNS to
+  # Local LLM for the chatbot (llama3.1). Pull models once (Docker DNS to
   # registry.ollama.ai often breaks on this host — use host network + host DNS):
   #   docker stop brent-ollama
   #   REG_IP=$(getent ahostsv4 registry.ollama.ai | awk '{print $1; exit}')

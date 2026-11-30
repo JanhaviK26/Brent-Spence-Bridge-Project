@@ -1,4 +1,4 @@
-"""Thesis RAG on the website /triage page.
+"""Thesis RAG on the website chatbot page.
 
 Replaces the old FAISS + llama3.1 tool agent. The website calls thesis_rag/agent_once.py:
 LangGraph plan → act → observe over the anomaly table, hybrid thesis search, and
@@ -40,7 +40,7 @@ def _venv_ready() -> Optional[str]:
 
 
 def list_thesis_documents() -> List[Dict[str, Any]]:
-    """Label for /triage/documents. The filename comes from the indexed PDF."""
+    """Label for /chatbot/documents. The filename comes from the indexed PDF."""
     n_parents = 0
     name = 'thesis.pdf'
     if os.path.isfile(PARENTS_JSON):
