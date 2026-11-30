@@ -1,33 +1,50 @@
-# Grant / Ironton SHM experiments
+# Brent Spence Bridge Project
 
-One pipeline for **Grant (B27)** and **Ironton (Pier 2)**: load both into `timestamp, site, sensor, strain, temperature`, train detectors, score synthetic events, then check Ironton against the construction log and Grant `Strain(5)`.
+Sensor readings from the U.S. Grant Bridge and the Ironton-Russell Bridge (B27). The site is the **Data Analysis** page: choose a CSV, then score a strain channel with a feedforward autoencoder or an LSTM autoencoder.
 
-## Data analysis page
+## Run locally
 
 ```bash
-# API
+python -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+
 cd backend
 python app.py
+```
 
-# App (new terminal, from the repo root)
+In a second terminal, from the repo root:
+
+```bash
+npm install
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000). **Data Analysis** is the page. It reads the sensor CSVs and scores them with the feedforward autoencoder and the LSTM autoencoder.
+Open [http://localhost:3000](http://localhost:3000). Flask listens on port 5001. The React dev server sends `/api` there.
 
-## Phases
+## Data
 
-| Phase | What |
-|---|---|
-| 1 Setup | `shm/configs/default.yaml`, MLflow/JSON tracking, unified loader |
-| 2 Data | Split at gaps, hour/doy features, temp OLS residual, scalers on train only |
-| 3 Eval | Synthetic injection on Grant healthy gauges; F1 / delay / FA/month / F1 vs amplitude; Ironton construction log; Grant Strain(5) |
-| 4 Models | Feedforward autoencoder and LSTM autoencoder on the Data Analysis page |
-| 5 Tuning | Optuna on threshold k, 5 seeds, threshold sweep |
-| 6 Interpret | Per-feature recon error, fault vs structural logistic |
-| 7 Eng | `tests/`, GitHub Actions, FastAPI, ONNX/joblib export |
-| 8 Portfolio | This README + Data Analysis page |
+CSVs are in `data/`. The page lists the files registered in `backend/etl/data_paths.py`:
 
+- B27 training file
+- U.S. Grant `endpier1/dataaaa1.csv`
+- `train 2/dataaaa1.csv`
+- `endpier1/IrontonNew_Pier2.csv`
+- CR1000XE tables for the pylons and the superstructure
+
+## Chatbot
+
+`POST /chatbot/chat` answers from the local thesis index. Setup, the Ollama models, and the index build are in [thesis_rag/README.md](thesis_rag/README.md).
+
+## Docker
+
+Set `MYSQL_ROOT_PASSWORD` in the environment, then:
+
+```bash
+docker compose up --build
+```
+
+nginx serves the built site on port 3001 and forwards `/api/` to Flask.
 
 ## Tests
 
