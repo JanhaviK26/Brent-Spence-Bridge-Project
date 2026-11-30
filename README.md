@@ -1,6 +1,17 @@
 # Brent Spence Bridge Project
 
-Sensor readings from the U.S. Grant Bridge and the Ironton-Russell Bridge (B27). The site is the **Data Analysis** page: choose a CSV, then score a strain channel with a feedforward autoencoder or an LSTM autoencoder.
+Bridge Structural Health Monitoring System
+
+An end-to-end ML system for real-time structural health monitoring of the Brent Spence Bridge, built for the Ohio DOT and Michael Baker International.
+
+What it does:
+
+Ingests and validates 200K+ multivariate strain and temperature records from field dataloggers through an automated ETL pipeline into MySQL.
+Detects structural anomalies with an LSTM autoencoder (unsupervised, validated against construction logs), benchmarked against feedforward autoencoder and Isolation Forest baselines.
+Answers natural-language questions through a LangGraph ReAct agent that routes across document retrieval, anomaly results, sensor data, and a rule-based risk scorer.
+Serves insights through a containerized (Docker) inference pipeline and a React + Flask dashboard used daily by engineers.
+
+Stack: Python, PyTorch, LangGraph, Ollama, MySQL, Docker, FastAPI, Flask, React
 
 ## Run locally
 
