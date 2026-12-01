@@ -473,7 +473,6 @@ const DataaaaAnalysis = () => {
     ? ae.adaptive_thresholds
     : (ae?.test_scores || []).map(() => ae?.threshold);
   const rawFlags = ae?.is_anomaly_raw?.length ? ae.is_anomaly_raw : (ae?.is_anomaly || []);
-  const persistentFlags = ae?.mode === 'global' ? (ae?.is_anomaly_persistent || []) : [];
   const autoencoderPlot = (sensorData && ae?.status === 'ok') ? [
     {
       x: ae.test_timestamps,
@@ -619,32 +618,6 @@ const DataaaaAnalysis = () => {
     }
   ] : [];
 
-  const persistentPlot = (sensorData && ae?.status === 'ok' && ae?.mode === 'global' && persistentFlags.length === ae?.test_scores?.length) ? [
-    {
-      x: ae.test_timestamps,
-      y: ae.test_scores,
-      type: 'scatter',
-      mode: 'lines+markers',
-      name: 'Reconstruction Error (Persistence Smoothed)',
-      line: { color: '#1f77b4', width: 2 },
-      marker: {
-        size: 5,
-        color: ae.test_scores.map((score, idx) => {
-          if (!persistentFlags[idx]) return '#1f77b4';
-          const severity = severityFromScore(score, thresholdSeries[idx]);
-          return severity === 'critical' ? '#d62728' : '#fbc02d';
-        })
-      }
-    },
-    {
-      x: ae.test_timestamps,
-      y: thresholdSeries,
-      type: 'scatter',
-      mode: 'lines',
-      name: 'Threshold',
-      line: { color: '#ff0000', width: 3, dash: 'dash' }
-    }
-  ] : [];
 
   const getSeverityPointsForModel = (model) => {
     if (!sensorData || model?.status !== 'ok') return [];
@@ -712,62 +685,6 @@ const DataaaaAnalysis = () => {
     return (1 / (std * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * z * z);
   };
 
-  const scoreHistogramPlot = (sensorData && ae?.status === 'ok' && ae?.train_scores?.length > 0 && ae?.test_scores?.length > 0)
-    ? (() => {
-      const trainScores = ae.train_scores;
-      const testScores = ae.test_scores;
-      const trainMean = trainScores.reduce((a, b) => a + b, 0) / trainScores.length;
-      const trainStd = trainScores.length > 1
-        ? Math.sqrt(trainScores.reduce((a, b) => a + Math.pow(b - trainMean, 2), 0) / (trainScores.length - 1))
-        : 0;
-      const trainMin = Math.min(...trainScores);
-      const trainMax = Math.max(...trainScores);
-      const binWidth = Math.max((trainMax - trainMin) / 30, 1e-6);
-      const xStart = trainMin;
-      const xEnd = Math.max(trainMax, trainMean + 4 * trainStd);
-      const xVals = [];
-      for (let x = xStart; x <= xEnd; x += binWidth) xVals.push(x);
-      const gaussianCountScaled = xVals.map((x) => normalPdf(x, trainMean, trainStd) * trainScores.length * binWidth);
-      const meanPlus2Std = trainMean + (2 * trainStd);
-
-      return [
-        {
-          x: trainScores,
-          type: 'histogram',
-          name: 'Train MSE Histogram',
-          marker: { color: 'rgba(31, 119, 180, 0.55)' },
-          opacity: 0.7,
-          autobinx: false,
-          xbins: { start: trainMin, end: xEnd, size: binWidth }
-        },
-        {
-          x: testScores,
-          type: 'histogram',
-          name: 'Test MSE Histogram',
-          marker: { color: 'rgba(214, 39, 40, 0.45)' },
-          opacity: 0.55,
-          autobinx: false,
-          xbins: { start: trainMin, end: xEnd, size: binWidth }
-        },
-        {
-          x: xVals,
-          y: gaussianCountScaled,
-          type: 'scatter',
-          mode: 'lines',
-          name: 'Gaussian fit on train MSE',
-          line: { color: '#2ca02c', width: 3 }
-        },
-        {
-          x: [meanPlus2Std, meanPlus2Std],
-          y: [0, Math.max(...gaussianCountScaled, 1)],
-          type: 'scatter',
-          mode: 'lines',
-          name: `Mean + 2*Std (${meanPlus2Std.toFixed(6)})`,
-          line: { color: '#ff9800', width: 3, dash: 'dash' }
-        }
-      ];
-    })()
-    : [];
   const trainMseHistogramPlot = (sensorData && ae?.status === 'ok' && ae?.train_scores?.length > 0)
     ? (() => {
       const trainScores = ae.train_scores;
@@ -1015,92 +932,6 @@ const DataaaaAnalysis = () => {
       }
     ]
     : [];
-  const thresholdMarkerPlot = (sensorData && ae?.status === 'ok' && ae?.test_scores?.length > 0)
-    ? [
-      {
-        x: ae.test_timestamps,
-        y: ae.test_scores,
-        type: 'scatter',
-        mode: 'lines',
-        name: 'Test MSE',
-        line: { color: '#1f77b4', width: 2 }
-      },
-      {
-        x: ae.test_timestamps,
-        y: (ae?.test_scores || []).map(() => ae?.base_threshold ?? ae?.threshold),
-        type: 'scatter',
-        mode: 'lines',
-        name: `Base Threshold (${(ae?.base_threshold ?? ae?.threshold ?? 0).toFixed(6)})`,
-        line: { color: '#2ca02c', width: 2, dash: 'dot' }
-      },
-      {
-        x: ae.test_timestamps,
-        y: (ae?.test_scores || []).map(() => ae?.threshold),
-        type: 'scatter',
-        mode: 'lines',
-        name: `Alert Threshold (${(ae?.threshold ?? 0).toFixed(6)})`,
-        line: { color: '#ff0000', width: 3, dash: 'dash' }
-      }
-    ]
-    : [];
-  const trainReconstructedSignalPlot = (sensorData && ae?.status === 'ok' && ae?.mode === 'global'
-    && ae?.train_timestamps_aligned?.length > 0
-    && ae?.train_reconstructed_strain?.length === ae?.train_timestamps_aligned?.length
-    && ae?.train_original_strain_aligned?.length === ae?.train_timestamps_aligned?.length) ? [
-    {
-      x: ae.train_timestamps_aligned,
-      y: ae.train_original_strain_aligned,
-      type: 'scatter',
-      mode: 'lines',
-      name: 'Original Strain (Train)',
-      line: { color: '#1f77b4', width: 2 }
-    },
-    {
-      x: ae.train_timestamps_aligned,
-      y: ae.train_reconstructed_strain,
-      type: 'scatter',
-      mode: 'lines',
-      name: 'Reconstructed Strain (Train)',
-      line: { color: '#2ca02c', width: 2, dash: 'dash' }
-    }
-  ] : [];
-  const testReconstructedSignalPlot = (sensorData && ae?.status === 'ok' && ae?.mode === 'global'
-    && ae?.test_timestamps?.length > 0
-    && ae?.test_reconstructed_strain?.length === ae?.test_timestamps?.length
-    && ae?.test_original_strain_aligned?.length === ae?.test_timestamps?.length) ? [
-    {
-      x: ae.test_timestamps,
-      y: ae.test_original_strain_aligned,
-      type: 'scatter',
-      mode: 'lines',
-      name: 'Original Strain (Test)',
-      line: { color: '#1f77b4', width: 2 }
-    },
-    {
-      x: ae.test_timestamps,
-      y: ae.test_reconstructed_strain,
-      type: 'scatter',
-      mode: 'lines',
-      name: 'Reconstructed Strain (Test)',
-      line: { color: '#2ca02c', width: 2, dash: 'dash' }
-    }
-  ] : [];
-  const estimatedSplit = sensorData?.strain_raw?.length
-    ? Math.floor(sensorData.strain_raw.length * 0.8)
-    : 0;
-  const splitIndex = ae?.split_index ?? estimatedSplit;
-  const trainInputExample = (sensorData?.strain_raw?.length >= 5 && splitIndex >= 5)
-    ? sensorData.strain_raw.slice(Math.max(0, splitIndex - 5), splitIndex).map((v) => Number(v).toFixed(3)).join(', ')
-    : 'N/A';
-  const trainTempExample = (sensorData?.temperature?.length && splitIndex > 0)
-    ? Number(sensorData.temperature[splitIndex - 1]).toFixed(3)
-    : 'N/A';
-  const testInputExample = (sensorData?.strain_raw?.length >= 5 && splitIndex + 5 <= sensorData.strain_raw.length)
-    ? sensorData.strain_raw.slice(splitIndex, splitIndex + 5).map((v) => Number(v).toFixed(3)).join(', ')
-    : 'N/A';
-  const testTempExample = (sensorData?.temperature?.length > splitIndex)
-    ? Number(sensorData.temperature[splitIndex]).toFixed(3)
-    : 'N/A';
 
   return (
     <Box sx={{ p: 3, pt: '80px', maxWidth: 1400, mx: 'auto' }}>

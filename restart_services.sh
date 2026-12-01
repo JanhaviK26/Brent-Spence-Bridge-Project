@@ -21,9 +21,11 @@ if [ ! -f build/index.html ]; then
   exit 1
 fi
 
-echo "=== 2. Restart Docker (db + backend + nginx on :3001 only) ==="
-docker compose down 2>/dev/null || docker-compose down 2>/dev/null || true
-docker compose up -d --build 2>/dev/null || docker-compose up -d --build
+echo "=== 2. Restart Docker (backend + nginx on 127.0.0.1:3001) ==="
+# --remove-orphans also stops the old mysql/adminer/ollama containers. Their
+# named volumes are kept; remove them by hand if you no longer need the data.
+docker compose down --remove-orphans 2>/dev/null || docker-compose down --remove-orphans 2>/dev/null || true
+docker compose up -d --build --remove-orphans 2>/dev/null || docker-compose up -d --build --remove-orphans
 
 echo "=== 3. Wait for services ==="
 for i in $(seq 1 40); do
@@ -46,4 +48,4 @@ echo "Frontend / -> HTTP $HTTP"
 docker compose ps 2>/dev/null || docker-compose ps
 
 echo ""
-echo "Apache (ucii2) should proxy ONLY to:  http://THIS_SERVER:3001"
+echo "Apache (ucii2) should proxy ONLY to:  http://127.0.0.1:3001"

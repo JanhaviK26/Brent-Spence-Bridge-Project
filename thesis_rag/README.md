@@ -3,6 +3,8 @@
 Offline Q&A over the master’s thesis on a MacBook Air (Apple Silicon).  
 **No API keys. No cloud models.** LLM and embeddings come from **Ollama** on `127.0.0.1:11434`. Vectors stay in a local **Chroma** folder under `thesis_rag/storage/`.
 
+> **Website integration removed.** The Flask backend no longer has `/chatbot/*` routes, so references below to `/chatbot/chat`, `/chatbot/agent`, and `run_eval.py --production` describe the earlier integration (see git history before the "Remove everything the Data Analysis page does not use" commit). The Streamlit app, `ingest.py`, `agent_once.py`, `agent_react_once.py`, and the retrieval evals still run on their own.
+
 ## What it does
 
 - Parses LaTeX chapter files under `./thesis/` (via `\input` / `\include` in `main.tex`) **or** the PDF in `THESIS_PDF`. Ingest does not choose a file. Set it to the final thesis, then run `python ingest.py`, which prints that file's name, page count, and modified time.

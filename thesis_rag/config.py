@@ -24,7 +24,7 @@ THESIS_UPLOAD_DIRS = [THESIS_UPLOAD_DIR, *[p for p in _DEFAULT_UPLOADS if p != T
 # Absolute path, or a path relative to the repo root.
 THESIS_PDF = os.environ.get("THESIS_PDF", "").strip()
 
-# Eval retriever used by /chatbot. "dense" skips the cross-encoder.
+# Retriever used by the agents and evals. "dense" skips the cross-encoder.
 RETRIEVER = os.environ.get("RETRIEVER", "hybrid_rerank").strip() or "hybrid_rerank"
 
 # When set to an integer, parents longer than this are split. None leaves them whole.
@@ -44,8 +44,8 @@ COLLECTION_NAME = os.environ.get("THESIS_CHROMA_COLLECTION", "thesis_children")
 # Local models (Ollama must already be running)
 # ---------------------------------------------------------------------------
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
-# THESIS_LLM_MODEL wins; otherwise use the backend's OLLAMA_CHAT_MODEL so the
-# health check and the answer use the same model.
+# THESIS_LLM_MODEL wins; otherwise OLLAMA_CHAT_MODEL, so one setting picks the
+# model for answers and the agent.
 LLM_MODEL = (
     os.environ.get("THESIS_LLM_MODEL", "").strip()
     or os.environ.get("OLLAMA_CHAT_MODEL", "").strip()

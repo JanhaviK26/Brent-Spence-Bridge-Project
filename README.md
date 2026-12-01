@@ -32,27 +32,30 @@ CSVs are in `data/`. The page lists the files registered in `backend/etl/data_pa
 - `endpier1/IrontonNew_Pier2.csv`
 - CR1000XE tables for the pylons and the superstructure
 
-## Chatbot
+## API
 
-`POST /chatbot/chat` answers from the local thesis index. Setup, the Ollama models, and the index build are in [thesis_rag/README.md](thesis_rag/README.md).
+The page uses four Flask routes (nginx serves them under `/api/`):
+
+| Route | Purpose |
+|---|---|
+| `GET /` | Liveness message |
+| `GET /health` | Health check for nginx, Apache and Docker |
+| `GET /analysis-files` | Datasets registered in `backend/etl/data_paths.py` |
+| `GET /dataaaa-analysis` | Trains and scores the selected model on one dataset (one training job at a time) |
+
+The site has no database, upload or chatbot endpoints.
+
+## Thesis chatbot (separate)
+
+`thesis_rag/` is standalone research code (Streamlit app, index build, retrieval evals). The website does not use it. See [thesis_rag/README.md](thesis_rag/README.md).
 
 ## Docker
-
-Set `MYSQL_ROOT_PASSWORD` and `MYSQL_APP_PASSWORD` in `.env`, then:
 
 ```bash
 docker compose up --build
 ```
 
-nginx serves the built site on `127.0.0.1:3001` and forwards `/api/` to Flask. Apache proxies the public site to that port. MySQL and Ollama are not published outside Docker; Flask (`5001`) and Adminer (`8080`) listen on localhost only.
-
-Flask connects to MySQL as `brent_app`, which can only use `brent_db1`. A new database volume creates that user automatically. For an existing volume, run this once with the stack up:
-
-```bash
-bash scripts/create_db_app_user.sh
-```
-
-Load sensor CSVs with `insert_data.sh`. The site has no upload endpoint.
+nginx serves the built site on `127.0.0.1:3001` and forwards `/api/` to Flask. Apache proxies the public site to that port. Flask also listens on `127.0.0.1:5001` for `npm start`. `restart_services.sh` builds the site and restarts both containers.
 
 ## Tests
 
