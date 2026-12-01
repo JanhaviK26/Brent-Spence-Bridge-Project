@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Host-side contact mail relay (Docker backend has broken outbound DNS).
 
-Listens on 127.0.0.1:5055 and 172.18.0.1:5055.
+Listens on 127.0.0.1:5055 and the Docker bridge gateway 172.18.0.1:5055 only,
+not on public interfaces. Override with CONTACT_MAIL_LISTEN (comma-separated).
 POST /send JSON: firstName, lastName, email, subject, message
 """
 from __future__ import annotations
@@ -20,7 +21,11 @@ SMTP_USER = os.environ.get('CONTACT_SMTP_USER', TO_EMAIL)
 SMTP_PASSWORD = os.environ.get('CONTACT_SMTP_PASSWORD', '').strip()
 SMTP_HOST = os.environ.get('CONTACT_SMTP_HOST', 'smtp.gmail.com')
 SMTP_PORT = int(os.environ.get('CONTACT_SMTP_PORT', '587'))
-LISTEN_HOST = os.environ.get('CONTACT_MAIL_LISTEN', '0.0.0.0')
+LISTEN_HOSTS = [
+    host.strip()
+    for host in os.environ.get('CONTACT_MAIL_LISTEN', '127.0.0.1,172.18.0.1').split(',')
+    if host.strip()
+]
 LISTEN_PORT = int(os.environ.get('CONTACT_MAIL_PORT', '5055'))
 PUBLIC_ORIGIN = os.environ.get('CONTACT_PUBLIC_ORIGIN', 'https://ucii2.ceas.uc.edu')
 
@@ -153,9 +158,21 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    server = ThreadingHTTPServer((LISTEN_HOST, LISTEN_PORT), Handler)
-    print(f'[contact-mail-relay] listening on {LISTEN_HOST}:{LISTEN_PORT} → {TO_EMAIL}')
-    server.serve_forever()
+    import threading
+
+    servers = []
+    for host in LISTEN_HOSTS:
+        try:
+            servers.append(ThreadingHTTPServer((host, LISTEN_PORT), Handler))
+        except OSError as exc:  # e.g. the Docker bridge is not up yet
+            print(f'[contact-mail-relay] cannot listen on {host}:{LISTEN_PORT}: {exc}')
+            continue
+        print(f'[contact-mail-relay] listening on {host}:{LISTEN_PORT} → {TO_EMAIL}')
+    if not servers:
+        raise SystemExit('[contact-mail-relay] no address to listen on')
+    for server in servers[1:]:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+    servers[0].serve_forever()
 
 
 if __name__ == '__main__':

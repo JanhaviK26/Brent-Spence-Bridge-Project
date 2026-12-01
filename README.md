@@ -38,13 +38,21 @@ CSVs are in `data/`. The page lists the files registered in `backend/etl/data_pa
 
 ## Docker
 
-Set `MYSQL_ROOT_PASSWORD` in the environment, then:
+Set `MYSQL_ROOT_PASSWORD` and `MYSQL_APP_PASSWORD` in `.env`, then:
 
 ```bash
 docker compose up --build
 ```
 
-nginx serves the built site on port 3001 and forwards `/api/` to Flask.
+nginx serves the built site on `127.0.0.1:3001` and forwards `/api/` to Flask. Apache proxies the public site to that port. MySQL and Ollama are not published outside Docker; Flask (`5001`) and Adminer (`8080`) listen on localhost only.
+
+Flask connects to MySQL as `brent_app`, which can only use `brent_db1`. A new database volume creates that user automatically. For an existing volume, run this once with the stack up:
+
+```bash
+bash scripts/create_db_app_user.sh
+```
+
+Load sensor CSVs with `insert_data.sh`. The site has no upload endpoint.
 
 ## Tests
 

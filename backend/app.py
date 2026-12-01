@@ -125,34 +125,6 @@ def parse_timestamp(ts_str):
         logger.error(f"Error parsing timestamp {ts_str}: {str(e)}")
         return None
 
-def clear_tables():
-    try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Clear both tables (only if they exist)
-        try:
-            cursor.execute("DELETE FROM status_data")
-        except mysql.connector.Error as e:
-            if e.errno != 1146:  # Table doesn't exist error
-                raise
-            logger.info("status_data table doesn't exist, skipping clear")
-        
-        try:
-            cursor.execute("DELETE FROM strain_data")
-        except mysql.connector.Error as e:
-            if e.errno != 1146:  # Table doesn't exist error
-                raise
-            logger.info("strain_data table doesn't exist, skipping clear")
-        
-        conn.commit()
-        cursor.close()
-        conn.close()
-        logger.info("Successfully cleared all tables")
-    except Exception as e:
-        logger.error(f"Error clearing tables: {str(e)}")
-        raise
-
 @app.route('/')
 def home():
     return jsonify({"message": "Server is running"})
@@ -179,38 +151,7 @@ def get_piers():
         return jsonify({'piers': sorted(list(piers))})
     except Exception as e:
         logger.error(f"Error getting piers: {str(e)}")
-        return jsonify({'error': str(e)}), 500
-
-@app.route('/columns', methods=['POST'])
-def get_columns():
-    try:
-        if 'file' not in request.files:
-            return jsonify({'error': 'No file part'}), 400
-        
-        file = request.files['file']
-        if file.filename == '':
-            return jsonify({'error': 'No selected file'}), 400
-        
-        if not file.filename.endswith('.csv'):
-            return jsonify({'error': 'File must be a CSV'}), 400
-        
-        # Save file temporarily
-        file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uploads', file.filename)
-        file.save(file_path)
-        
-        try:
-            # Read CSV columns
-            df = pd.read_csv(file_path)
-            columns = list(df.columns)
-            os.remove(file_path)  # Clean up
-            return jsonify({'columns': columns})
-        except Exception as e:
-            if os.path.exists(file_path):
-                os.remove(file_path)
-            return jsonify({'error': f'Failed to read CSV columns: {str(e)}'}), 500
-            
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 @app.route('/verify-data', methods=['GET'])
 def verify_data():
@@ -254,7 +195,7 @@ def verify_data():
         
     except Exception as e:
         logger.error(f"Error verifying data: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 @app.route('/health', methods=['GET'])
 def health():
@@ -1420,239 +1361,30 @@ def dataaaa_analysis():
         return response
     except Exception as e:
         logger.error(f"Error in dataaaa_analysis: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
-@app.route('/upload', methods=['POST'])
-def upload_file():
-    try:
-        logger.info("Starting file upload process...")
-        if 'file' not in request.files:
-            return jsonify({'error': 'No file provided'}), 400
-            
-        file = request.files['file']
-        file_type = request.form.get('type')
-        
-        logger.info(f"Received file upload request - Type: {file_type}")
-        
-        if not file or file.filename == '':
-            return jsonify({'error': 'No file selected'}), 400
-            
-        # First ensure tables exist, then clear existing data
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Create tables if they don't exist
-        try:
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS status_data (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    timestamp DATETIME(3),
-                    status_value FLOAT
-                )
-            """)
-            
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS strain_data (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    timestamp DATETIME(3),
-                    strain_type VARCHAR(20),
-                    strain_value FLOAT
-                )
-            """)
-            
-            conn.commit()
-            logger.info("Successfully created/verified database tables")
-        except Exception as e:
-            logger.error(f"Error creating tables: {str(e)}")
-            return jsonify({'error': f'Database setup error: {str(e)}'}), 500
-        finally:
-            cursor.close()
-            conn.close()
-        
-        # Now clear existing data
-        clear_tables()
-        logger.info("Cleared existing data from tables")
-        
-        # Read CSV file
-        try:
-            # Save the original uploaded file
-            upload_folder = 'uploads'
-            if not os.path.exists(upload_folder):
-                os.makedirs(upload_folder)
-            
-            original_filename = f"original_upload_{file_type}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
-            file_path = os.path.join(upload_folder, original_filename)
-            
-            # Reset file pointer to beginning
-            file.seek(0)
-            file.save(file_path)
-            logger.info(f"Saved original file to: {file_path}")
-            
-            # Store the file path in a simple way (you could use database for production)
-            with open('uploads/latest_upload_info.txt', 'w') as info_file:
-                info_file.write(f"{file_type},{file_path},{original_filename}")
-            
-            # Reset file pointer again to read for processing
-            file.seek(0)
-            from etl.column_mapping import normalize_logger_dataframe
+# Pier ids are table-name prefixes (pier{N}_status_data, ...). Table names cannot
+# be bound as SQL parameters, so the id must be a plain integer before it is
+# placed in a query.
+MAX_PIER_ID = 999
 
-            df = normalize_logger_dataframe(pd.read_csv(file))
-            logger.info(f"Successfully read CSV file. Columns found: {df.columns.tolist()}")
-            logger.info(f"Number of rows in CSV: {len(df)}")
-            logger.info(f"First row data: {df.iloc[0].to_dict()}")
-        except Exception as e:
-            logger.error(f"Error reading CSV file: {str(e)}")
-            return jsonify({'error': f'Error reading CSV file: {str(e)}'}), 400
-        
-        # Ensure required columns exist
-        if 'TIMESTAMP' not in df.columns:
-            logger.error("TIMESTAMP column not found in CSV")
-            return jsonify({'error': 'TIMESTAMP column not found in CSV'}), 400
-        
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Process the data
-        success_count = 0
-        error_count = 0
-        
-        # Prepare data for batch insert
-        values_to_insert = []
-        batch_size = 1000
-        
-        for index, row in df.iterrows():
-            try:
-                # Parse timestamp
-                timestamp_str = str(row['TIMESTAMP'])
-                try:
-                    # Parse the timestamp format from your CSV (M/D/YYYY HH:MM)
-                    timestamp = pd.to_datetime(timestamp_str)
-                    mysql_timestamp = timestamp.strftime('%Y-%m-%d %H:%M:%S')
-                except Exception as e:
-                    logger.error(f"Error parsing timestamp {timestamp_str}: {str(e)}")
-                    error_count += 1
-                    continue
-                
-                if file_type in ('status', 'battv'):
-                    try:
-                        # Prefer voltage columns; never use RECORD as status (B27 uses Master_Voltage).
-                        status_value = None
-                        preferred_status = [
-                            'Master_Voltage', 'BattV_Min', 'AVW1_Voltage', 'BattV', 'Battery',
-                        ]
-                        for col_name in preferred_status:
-                            if col_name in df.columns:
-                                status_value = float(row[col_name])
-                                break
-                        if status_value is None:
-                            status_columns = [
-                                col for col in df.columns
-                                if any(x in str(col).lower() for x in ['batt', 'voltage', 'volt'])
-                                and 'record' not in str(col).lower()
-                            ]
-                            if not status_columns:
-                                error_count += 1
-                                continue
-                            status_value = float(row[status_columns[0]])
-                            
-                        if pd.isna(status_value):
-                            error_count += 1
-                            continue
-                            
-                        values_to_insert.append((mysql_timestamp, status_value))
-                        success_count += 1
-                        
-                        if len(values_to_insert) >= batch_size:
-                            cursor.executemany(
-                                "INSERT INTO status_data (timestamp, status_value) VALUES (%s, %s)",
-                                values_to_insert
-                            )
-                            conn.commit()
-                            values_to_insert = []
-                            
-                    except (ValueError, KeyError) as e:
-                        logger.error(f"Error processing status data at row {index}: {str(e)}")
-                        error_count += 1
-                        
-                elif file_type == 'strain':
-                    try:
-                        # Process all strain columns at once
-                        strain_columns = [col for col in df.columns if col.startswith('Strain(')]
-                        for strain_col in strain_columns:
-                            try:
-                                strain_value = float(row[strain_col])
-                                if pd.isna(strain_value):
-                                    continue
-                                
-                                values_to_insert.append((mysql_timestamp, strain_col, strain_value))
-                                success_count += 1
-                                
-                                if len(values_to_insert) >= batch_size:
-                                    cursor.executemany(
-                                        "INSERT INTO strain_data (timestamp, strain_type, strain_value) VALUES (%s, %s, %s)",
-                                        values_to_insert
-                                    )
-                                    conn.commit()
-                                    values_to_insert = []
-                                    
-                            except (ValueError, KeyError) as e:
-                                logger.error(f"Error processing strain data at row {index}, column {strain_col}: {str(e)}")
-                                error_count += 1
-                                
-                    except Exception as e:
-                        logger.error(f"Error processing strain data at row {index}: {str(e)}")
-                        error_count += 1
-                        
-            except Exception as e:
-                logger.error(f"Error processing row {index}: {str(e)}")
-                error_count += 1
-                continue
-        
-        # Insert any remaining records
-        try:
-            if values_to_insert:
-                if file_type in ('status', 'battv'):
-                    cursor.executemany(
-                        "INSERT INTO status_data (timestamp, status_value) VALUES (%s, %s)",
-                        values_to_insert
-                    )
-                else:
-                    cursor.executemany(
-                        "INSERT INTO strain_data (timestamp, strain_type, strain_value) VALUES (%s, %s, %s)",
-                        values_to_insert
-                    )
-                conn.commit()
-            
-            # Verify data was inserted
-            if file_type in ('status', 'battv'):
-                cursor.execute("SELECT COUNT(*) FROM status_data")
-            else:
-                cursor.execute("SELECT COUNT(*) FROM strain_data")
-            count = cursor.fetchone()[0]
-            logger.info(f"Verified {count} records in database for {'status' if file_type in ('status', 'battv') else 'strain'}")
-            
-        except Exception as e:
-            logger.error(f"Error inserting data: {str(e)}")
-            return jsonify({'error': f'Error inserting data: {str(e)}'}), 500
-        finally:
-            cursor.close()
-            conn.close()
-        
-        logger.info(f"File processing complete. Success: {success_count}, Errors: {error_count}")
-        
-        if success_count == 0:
-            return jsonify({'error': 'No valid data rows were processed. Please check your file format and column names.'}), 400
-            
-        return jsonify({
-            'message': 'File processed',
-            'success_count': success_count,
-            'error_count': error_count,
-            'database_count': count
-        })
-        
-    except Exception as e:
-        logger.error(f"Error processing file: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+
+class BadPier(ValueError):
+    pass
+
+
+def _pier_number(raw):
+    text = str(raw if raw is not None else '1').strip()
+    if not text.isdigit() or not 1 <= int(text) <= MAX_PIER_ID:
+        raise BadPier(f'pier must be a whole number from 1 to {MAX_PIER_ID}.')
+    return int(text)
+
+
+def _server_error(exc, what='Request'):
+    """Log the full error; send the browser a generic message only."""
+    logger.exception('%s failed: %s', what, exc)
+    return jsonify({'error': f'{what} failed. See the server log for details.'}), 500
+
 
 def _downsample_plot_payload(response_data, max_points):
     """Evenly subsample monitor plot series when longer than max_points."""
@@ -1697,9 +1429,12 @@ def _downsample_plot_payload(response_data, max_points):
 def get_plot_data():
     try:
         # Get pier parameter (default to pier 1 for backward compatibility)
-        pier = request.args.get('pier', '1', type=str)
+        try:
+            pier_num = _pier_number(request.args.get('pier', '1'))
+        except BadPier as bad:
+            return jsonify({'error': str(bad)}), 400
+        pier = str(pier_num)
         logger.info(f"Fetching plot data for pier {pier}...")
-        pier_num = int(pier)
 
         def _plot_data_from_csv_or_error():
             csv_path = resolve_pier_csv_path(pier_num)
@@ -1926,7 +1661,7 @@ def get_plot_data():
         
     except Exception as e:
         logger.error(f"Error fetching plot data: {str(e)}")
-        return jsonify({'error': 'Failed to fetch plot data: ' + str(e)}), 500
+        return _server_error(e, 'Fetching plot data')
 
 @app.route('/predict', methods=['GET'])
 def get_predictions():
@@ -1977,7 +1712,7 @@ def get_predictions():
         
     except Exception as e:
         logger.error(f"Error getting predictions: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 @app.route('/detect-anomalies', methods=['GET'])
 def detect_anomalies():
@@ -2021,7 +1756,7 @@ def detect_anomalies():
         
     except Exception as e:
         logger.error(f"Error detecting anomalies: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 def map_ui_pier_to_db_pier(ui_pier):
     """
@@ -2519,289 +2254,7 @@ def mom_analysis():
         logger.error(f"Error in MOM analysis: {str(e)}")
         import traceback
         logger.error(traceback.format_exc())
-        return jsonify({'error': str(e)}), 500
-
-@app.route('/export-data', methods=['GET'])
-def export_data():
-    try:
-        logger.info("Exporting original uploaded file...")
-        
-        # Check if we have a record of the last uploaded file
-        info_file_path = 'uploads/latest_upload_info.txt'
-        if not os.path.exists(info_file_path):
-            return jsonify({'error': 'No uploaded file found. Please upload a file first.'}), 400
-        
-        # Read the upload info
-        with open(info_file_path, 'r') as info_file:
-            upload_info = info_file.read().strip().split(',')
-            if len(upload_info) != 3:
-                return jsonify({'error': 'Invalid upload info. Please upload a file again.'}), 400
-            
-            file_type, file_path, original_filename = upload_info
-        
-        # Check if the original file exists
-        if not os.path.exists(file_path):
-            return jsonify({'error': 'Original uploaded file not found. Please upload the file again.'}), 400
-        
-        # Read the original file content
-        try:
-            with open(file_path, 'r', encoding='utf-8') as f:
-                csv_content = f.read()
-        except Exception as e:
-            logger.error(f"Error reading original file: {str(e)}")
-            return jsonify({'error': 'Error reading original file.'}), 500
-        
-        # Extract just the filename without path for download
-        download_filename = f"exported_{original_filename}"
-        
-        return jsonify({
-            'csv': csv_content,
-            'filename': download_filename
-        })
-        
-    except Exception as e:
-        logger.error(f"Error exporting original file: {str(e)}")
-        return jsonify({'error': str(e)}), 500
-
-@app.route('/insert-direct', methods=['POST'])
-def insert_direct():
-    try:
-        data = request.get_json()
-        file_path = data.get('file_path')  # Path inside container
-        file_type = data.get('type', 'status')
-        pier = data.get('pier', '1')  # Default to pier 1
-        
-        if not file_path:
-            return jsonify({'error': 'File path required'}), 400
-        
-        logger.info(f"Starting direct file insertion - Path: {file_path}, Type: {file_type}, Pier: {pier}")
-        
-        # Check if file exists
-        if not os.path.exists(file_path):
-            return jsonify({'error': f'File not found: {file_path}'}), 400
-        
-        # Set up pier-specific table names
-        status_table = f"pier{pier}_status_data"
-        strain_table = f"pier{pier}_strain_data"
-        temperature_table = f"pier{pier}_temperature_data"
-        
-        # First ensure tables exist, then clear existing data
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Create tables if they don't exist
-        try:
-            cursor.execute(f"""
-                CREATE TABLE IF NOT EXISTS {status_table} (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    timestamp DATETIME(3),
-                    status_value FLOAT
-                )
-            """)
-            
-            cursor.execute(f"""
-                CREATE TABLE IF NOT EXISTS {strain_table} (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    timestamp DATETIME(3),
-                    strain_type VARCHAR(20),
-                    strain_value FLOAT
-                )
-            """)
-
-            cursor.execute(f"""
-                CREATE TABLE IF NOT EXISTS {temperature_table} (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    timestamp DATETIME(3),
-                    temp_type VARCHAR(20),
-                    temp_value FLOAT
-                )
-            """)
-            
-            conn.commit()
-            logger.info(f"Successfully created/verified database tables for pier {pier}")
-        except Exception as e:
-            logger.error(f"Error creating tables: {str(e)}")
-            return jsonify({'error': f'Database setup error: {str(e)}'}), 500
-        finally:
-            cursor.close()
-            conn.close()
-        
-        # Now clear existing data for this pier (only the table being inserted)
-        try:
-            conn = get_db_connection()
-            cursor = conn.cursor()
-            if file_type in ('status', 'battv'):
-                table_to_clear = status_table
-            elif file_type == 'temperature':
-                table_to_clear = temperature_table
-            else:
-                table_to_clear = strain_table
-            cursor.execute(f"DELETE FROM {table_to_clear}")
-            conn.commit()
-            cursor.close()
-            conn.close()
-            logger.info(f"Cleared existing data from {table_to_clear}")
-        except Exception as e:
-            logger.warning(f"Error clearing table: {str(e)}")
-        
-        # Read CSV file
-        try:
-            df = pd.read_csv(file_path)
-            logger.info(f"Successfully read CSV file. Columns found: {df.columns.tolist()}")
-            logger.info(f"Number of rows in CSV: {len(df)}")
-        except Exception as e:
-            logger.error(f"Error reading CSV file: {str(e)}")
-            return jsonify({'error': f'Error reading CSV file: {str(e)}'}), 400
-        
-        # Ensure required columns exist
-        if 'TIMESTAMP' not in df.columns:
-            logger.error("TIMESTAMP column not found in CSV")
-            return jsonify({'error': 'TIMESTAMP column not found in CSV'}), 400
-        
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Process the data
-        success_count = 0
-        error_count = 0
-        
-        # Prepare data for batch insert
-        values_to_insert = []
-        batch_size = 1000
-        
-        for index, row in df.iterrows():
-            try:
-                # Parse timestamp
-                timestamp_str = str(row['TIMESTAMP'])
-                try:
-                    # Parse the timestamp format from your CSV (M/D/YYYY HH:MM)
-                    timestamp = pd.to_datetime(timestamp_str)
-                    mysql_timestamp = timestamp.strftime('%Y-%m-%d %H:%M:%S')
-                except Exception as e:
-                    logger.error(f"Error parsing timestamp {timestamp_str}: {str(e)}")
-                    error_count += 1
-                    continue
-                
-                if file_type in ('status', 'battv'):
-                    try:
-                        # Prefer voltage columns; never use RECORD as status (B27 uses Master_Voltage).
-                        status_value = None
-                        preferred_status = [
-                            'Master_Voltage', 'BattV_Min', 'AVW1_Voltage', 'BattV', 'Battery',
-                        ]
-                        for col_name in preferred_status:
-                            if col_name in df.columns:
-                                status_value = float(row[col_name])
-                                break
-                        if status_value is None:
-                            status_columns = [
-                                col for col in df.columns
-                                if any(x in str(col).lower() for x in ['batt', 'voltage', 'volt'])
-                                and 'record' not in str(col).lower()
-                            ]
-                            if not status_columns:
-                                error_count += 1
-                                continue
-                            status_value = float(row[status_columns[0]])
-                            
-                        if pd.isna(status_value):
-                            error_count += 1
-                            continue
-                            
-                        values_to_insert.append((mysql_timestamp, status_value))
-                        success_count += 1
-                        
-                        if len(values_to_insert) >= batch_size:
-                            cursor.executemany(
-                                f"INSERT INTO {status_table} (timestamp, status_value) VALUES (%s, %s)",
-                                values_to_insert
-                            )
-                            conn.commit()
-                            values_to_insert = []
-                            
-                    except (ValueError, KeyError) as e:
-                        logger.error(f"Error processing status data at row {index}: {str(e)}")
-                        error_count += 1
-                        
-                elif file_type == 'strain':
-                    try:
-                        # Process all strain columns at once
-                        strain_columns = [col for col in df.columns if col.startswith('Strain(')]
-                        for strain_col in strain_columns:
-                            try:
-                                strain_value = float(row[strain_col])
-                                if pd.isna(strain_value):
-                                    continue
-                                
-                                values_to_insert.append((mysql_timestamp, strain_col, strain_value))
-                                success_count += 1
-                                
-                                if len(values_to_insert) >= batch_size:
-                                    cursor.executemany(
-                                        f"INSERT INTO {strain_table} (timestamp, strain_type, strain_value) VALUES (%s, %s, %s)",
-                                        values_to_insert
-                                    )
-                                    conn.commit()
-                                    values_to_insert = []
-                                    
-                            except (ValueError, KeyError) as e:
-                                logger.error(f"Error processing strain data at row {index}, column {strain_col}: {str(e)}")
-                                error_count += 1
-                                
-                    except Exception as e:
-                        logger.error(f"Error processing strain data at row {index}: {str(e)}")
-                        error_count += 1
-                        
-            except Exception as e:
-                logger.error(f"Error processing row {index}: {str(e)}")
-                error_count += 1
-                continue
-        
-        # Insert any remaining records
-        try:
-            if values_to_insert:
-                if file_type in ('status', 'battv'):
-                    cursor.executemany(
-                        f"INSERT INTO {status_table} (timestamp, status_value) VALUES (%s, %s)",
-                        values_to_insert
-                    )
-                else:
-                    cursor.executemany(
-                        f"INSERT INTO {strain_table} (timestamp, strain_type, strain_value) VALUES (%s, %s, %s)",
-                        values_to_insert
-                    )
-                conn.commit()
-            
-            # Verify data was inserted
-            if file_type in ('status', 'battv'):
-                cursor.execute(f"SELECT COUNT(*) FROM {status_table}")
-            else:
-                cursor.execute(f"SELECT COUNT(*) FROM {strain_table}")
-            count = cursor.fetchone()[0]
-            logger.info(f"Verified {count} records in pier {pier} database for {'status' if file_type in ('status', 'battv') else 'strain'}")
-            
-        except Exception as e:
-            logger.error(f"Error inserting data: {str(e)}")
-            return jsonify({'error': f'Error inserting data: {str(e)}'}), 500
-        finally:
-            cursor.close()
-            conn.close()
-        
-        logger.info(f"Direct file processing complete for pier {pier}. Success: {success_count}, Errors: {error_count}")
-        
-        if success_count == 0:
-            return jsonify({'error': 'No valid data rows were processed. Please check your file format and column names.'}), 400
-            
-        return jsonify({
-            'message': 'File processed successfully',
-            'success_count': success_count,
-            'error_count': error_count,
-            'database_count': count
-        })
-        
-    except Exception as e:
-        logger.error(f"Error processing file: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 @app.route('/export-filtered-data', methods=['GET'])
 def export_filtered_data():
@@ -2810,7 +2263,10 @@ def export_filtered_data():
         end_date_str = request.args.get('endDate')
         plot_type = request.args.get('plotType', 'status')
         selected_sensors = request.args.get('selectedSensors', '')
-        pier = request.args.get('pier', '1')
+        try:
+            pier = str(_pier_number(request.args.get('pier', '1')))
+        except BadPier as bad:
+            return jsonify({'error': str(bad)}), 400
         
         logger.info(f"Exporting filtered data - Type: {plot_type}, Pier: {pier}, Date range: {start_date_str} to {end_date_str}")
         
@@ -2999,7 +2455,7 @@ def export_filtered_data():
         
     except Exception as e:
         logger.error(f"Error exporting filtered data: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 def _regime_job_elapsed_seconds(job):
@@ -3044,7 +2500,7 @@ def b27_regime_sensors():
         return jsonify(payload)
     except Exception as e:
         logger.error(f'Error in b27_regime_sensors: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 def _parse_b27_regime_params():
@@ -3132,7 +2588,7 @@ def b27_regime_adaptation_start():
         })
     except Exception as e:
         logger.error(f'Error in b27_regime_adaptation_start: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/b27-regime-adaptation/status/<job_id>', methods=['GET'])
@@ -3173,7 +2629,7 @@ def b27_regime_adaptation_status(job_id):
         })
     except Exception as e:
         logger.error(f'Error in b27_regime_adaptation_status: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/b27-regime-adaptation', methods=['GET'])
@@ -3207,7 +2663,7 @@ def b27_regime_adaptation():
         return jsonify(payload)
     except Exception as e:
         logger.error(f'Error in b27_regime_adaptation: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/b27-regime-rolling/ping', methods=['GET'])
@@ -3256,7 +2712,7 @@ def b27_regime_rolling_start():
         }), 409
     except Exception as e:
         logger.error(f'Error in b27_regime_rolling_start: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/b27-regime-rolling/status/<job_id>', methods=['GET'])
@@ -3296,7 +2752,7 @@ def b27_regime_rolling_status(job_id):
         })
     except Exception as e:
         logger.error(f'Error in b27_regime_rolling_status: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/b27-regime-rolling', methods=['GET'])
@@ -3318,7 +2774,7 @@ def b27_regime_rolling():
         return jsonify(payload)
     except Exception as e:
         logger.error(f'Error in b27_regime_rolling: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 # --- Chatbot (RAG + tools over existing results; no model retrain) ---
@@ -3365,7 +2821,7 @@ def triage_health():
         })
     except Exception as e:
         logger.error(f'triage_health: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/chatbot/seed', methods=['POST', 'GET'])
@@ -3380,7 +2836,7 @@ def triage_seed():
         })
     except Exception as e:
         logger.error(f'triage_seed: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/chatbot/documents', methods=['GET'])
@@ -3389,7 +2845,7 @@ def triage_documents():
         from triage.agent import list_thesis_documents
         return jsonify({'documents': list_thesis_documents()})
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/chatbot/upload', methods=['POST'])
@@ -3400,7 +2856,7 @@ def triage_upload():
         }), 400
     except Exception as e:
         logger.error(f'triage_upload: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/chatbot/chat', methods=['POST'])
@@ -3415,7 +2871,7 @@ def triage_chat():
         return jsonify(result), status
     except Exception as e:
         logger.error(f'triage_chat: {e}')
-        return jsonify({'error': str(e)}), 500
+        return _server_error(e)
 
 
 @app.route('/chatbot/agent', methods=['POST'])

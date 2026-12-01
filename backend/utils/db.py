@@ -13,11 +13,21 @@ def get_db_connection():
     """Get a MySQL database connection"""
     try:
         logger.info("Attempting to connect to MySQL database...")
+        # The app connects as a user limited to brent_db1 (DB_USER / DB_PASSWORD,
+        # see scripts/create_db_app_user.sh). Root is only a fallback for old
+        # setups that have not created that user yet.
+        user = os.environ.get("DB_USER", "").strip()
+        if user:
+            password = os.environ.get("DB_PASSWORD", "")
+        else:
+            logger.warning("DB_USER not set; connecting as root")
+            user = "root"
+            password = os.environ.get("MYSQL_ROOT_PASSWORD", "")
         connection = mysql.connector.connect(
-            host="db",
+            host=os.environ.get("DB_HOST", "db"),
             port=3306,
-            user="root",
-            password=os.environ.get("MYSQL_ROOT_PASSWORD", ""),
+            user=user,
+            password=password,
             database="brent_db1",
             autocommit=True
         )
