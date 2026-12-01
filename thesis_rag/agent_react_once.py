@@ -25,6 +25,8 @@ def main() -> None:
         raise SystemExit(1)
     result = run_react(question)
     print(json.dumps(result, default=str))
+    if result.get("error"):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

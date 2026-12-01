@@ -44,7 +44,13 @@ COLLECTION_NAME = os.environ.get("THESIS_CHROMA_COLLECTION", "thesis_children")
 # Local models (Ollama must already be running)
 # ---------------------------------------------------------------------------
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
-LLM_MODEL = os.environ.get("THESIS_LLM_MODEL", "llama3.2:3b")
+# THESIS_LLM_MODEL wins; otherwise use the backend's OLLAMA_CHAT_MODEL so the
+# health check and the answer use the same model.
+LLM_MODEL = (
+    os.environ.get("THESIS_LLM_MODEL", "").strip()
+    or os.environ.get("OLLAMA_CHAT_MODEL", "").strip()
+    or "llama3.2:3b"
+)
 EMBED_MODEL = os.environ.get("THESIS_EMBED_MODEL", "nomic-embed-text")
 
 # ---------------------------------------------------------------------------
@@ -144,7 +150,8 @@ LLM_NUM_CTX = 4096  # keep modest for 8–16 GB unified memory
 
 # ReAct agent. Off until AGENT_ENABLED is set. Does not change /chatbot/chat.
 AGENT_ENABLED = os.environ.get("AGENT_ENABLED", "false").strip().lower() in {"1", "true", "yes"}
-AGENT_MODEL = os.environ.get("AGENT_MODEL", "qwen2.5:7b")
+# Defaults to the chat model so no extra Ollama pull is needed.
+AGENT_MODEL = os.environ.get("AGENT_MODEL", "").strip() or LLM_MODEL
 AGENT_MAX_STEPS = int(os.environ.get("AGENT_MAX_STEPS", "6"))
 AGENT_TEMPERATURE = 0.0
 

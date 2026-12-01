@@ -4,6 +4,8 @@ import os
 import sys
 import re
 import subprocess
+import threading
+from functools import wraps
 import pandas as pd
 
 _BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -848,7 +850,31 @@ def _run_global_80_20_model(
     }
 
 
+# Model training runs inside the request. One job at a time keeps two visitors
+# from fighting over the CPU; a waiting request gives up after this many seconds.
+_TRAINING_SLOTS = threading.BoundedSemaphore(1)
+_TRAINING_WAIT_S = 600
+# Upper bounds on request parameters (the UI uses at most 48 / 8 / 4).
+MAX_SEQUENCE_LENGTH = 96
+MAX_BOTTLENECK_DIM = 64
+MAX_HIDDEN_DIM = 256
+MAX_NUM_LAYERS = 6
+
+
+def one_training_at_a_time(view):
+    @wraps(view)
+    def wrapper(*args, **kwargs):
+        if not _TRAINING_SLOTS.acquire(timeout=_TRAINING_WAIT_S):
+            return jsonify({'error': 'The server is busy training another model. Try again in a few minutes.'}), 503
+        try:
+            return view(*args, **kwargs)
+        finally:
+            _TRAINING_SLOTS.release()
+    return wrapper
+
+
 @app.route('/dataaaa-analysis', methods=['GET'])
+@one_training_at_a_time
 def dataaaa_analysis():
     """Return strain/temperature series from a selected analysis CSV (B27 or legacy)."""
     try:
@@ -932,8 +958,8 @@ def dataaaa_analysis():
             requested_sequence_length = int(request.args.get('sequence_length', 5))
         except ValueError:
             return jsonify({'error': 'sequence_length must be an integer.'}), 400
-        if requested_sequence_length < 3:
-            return jsonify({'error': 'sequence_length must be >= 3.'}), 400
+        if requested_sequence_length < 3 or requested_sequence_length > MAX_SEQUENCE_LENGTH:
+            return jsonify({'error': f'sequence_length must be from 3 to {MAX_SEQUENCE_LENGTH}.'}), 400
 
         bottleneck_dim = 2
         hidden_dim = None
@@ -944,23 +970,23 @@ def dataaaa_analysis():
                 lstm_hidden_dim = int(request.args.get('bottleneck_dim', 8))
             except (TypeError, ValueError):
                 return jsonify({'error': 'bottleneck_dim must be an integer.'}), 400
-            if lstm_hidden_dim < 2:
-                return jsonify({'error': 'bottleneck_dim (LSTM hidden) must be >= 2.'}), 400
+            if lstm_hidden_dim < 2 or lstm_hidden_dim > MAX_BOTTLENECK_DIM:
+                return jsonify({'error': f'bottleneck_dim (LSTM hidden) must be from 2 to {MAX_BOTTLENECK_DIM}.'}), 400
         elif model_type == 'autoencoder':
             try:
                 bottleneck_dim = int(request.args.get('bottleneck_dim', 2))
             except (TypeError, ValueError):
                 return jsonify({'error': 'bottleneck_dim must be an integer.'}), 400
-            if bottleneck_dim < 2:
-                return jsonify({'error': 'bottleneck_dim must be >= 2.'}), 400
+            if bottleneck_dim < 2 or bottleneck_dim > MAX_BOTTLENECK_DIM:
+                return jsonify({'error': f'bottleneck_dim must be from 2 to {MAX_BOTTLENECK_DIM}.'}), 400
             hidden_dim_raw = request.args.get('hidden_dim')
             if hidden_dim_raw not in (None, ''):
                 try:
                     hidden_dim = int(hidden_dim_raw)
                 except ValueError:
                     return jsonify({'error': 'hidden_dim must be an integer.'}), 400
-                if hidden_dim < bottleneck_dim:
-                    return jsonify({'error': 'hidden_dim must be >= bottleneck_dim.'}), 400
+                if hidden_dim < bottleneck_dim or hidden_dim > MAX_HIDDEN_DIM:
+                    return jsonify({'error': f'hidden_dim must be from bottleneck_dim to {MAX_HIDDEN_DIM}.'}), 400
             input_dim = requested_sequence_length
             if bottleneck_dim >= input_dim:
                 return jsonify({
@@ -974,8 +1000,8 @@ def dataaaa_analysis():
                 num_layers = int(request.args.get('num_layers', 2))
             except (TypeError, ValueError):
                 return jsonify({'error': 'num_layers must be an integer.'}), 400
-            if num_layers < 2:
-                return jsonify({'error': 'num_layers must be >= 2.'}), 400
+            if num_layers < 2 or num_layers > MAX_NUM_LAYERS:
+                return jsonify({'error': f'num_layers must be from 2 to {MAX_NUM_LAYERS}.'}), 400
 
         sensors = []
         for strain_col in strain_cols:
@@ -2106,6 +2132,7 @@ def train_and_score_global_autoencoder(
 
 
 @app.route('/mom', methods=['GET'])
+@one_training_at_a_time
 def mom_analysis():
     """
     MOM (Model of Models) Analysis:
@@ -2164,8 +2191,8 @@ def mom_analysis():
             sequence_length = int(request.args.get('sequence_length', default_sequence_length))
         except ValueError:
             return jsonify({'error': 'sequence_length must be an integer.'}), 400
-        if sequence_length < 3:
-            return jsonify({'error': 'sequence_length must be >= 3.'}), 400
+        if sequence_length < 3 or sequence_length > MAX_SEQUENCE_LENGTH:
+            return jsonify({'error': f'sequence_length must be from 3 to {MAX_SEQUENCE_LENGTH}.'}), 400
 
         strain_cols = sorted(
             [col for col in df.columns if col.startswith('Strain(')],
@@ -3405,8 +3432,7 @@ def triage_agent():
     question = (payload.get('message') or payload.get('question') or '').strip()
     if not question:
         return jsonify({'error': 'Empty question', 'answer': '', 'trace': []}), 400
-    thesis_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'thesis_rag'))
-    python = os.path.join(thesis_dir, '.venv', 'bin', 'python')
+    from triage.agent import THESIS_RAG_DIR as thesis_dir, THESIS_RAG_PYTHON as python
     script = os.path.join(thesis_dir, 'agent_react_once.py')
     env = os.environ.copy()
     env['PYTHONPATH'] = thesis_dir
@@ -3430,11 +3456,25 @@ def triage_agent():
     except json.JSONDecodeError:
         result = {}
     if proc.returncode != 0 and not result.get('answer'):
-        err = result.get('error') or (proc.stderr or 'agent failed')[-400:]
-        return jsonify({'error': err, 'answer': '', 'trace': result.get('trace') or []}), 500
+        logger.error(
+            'triage_agent failed rc=%s err=%s stderr=%s',
+            proc.returncode, result.get('error'), (proc.stderr or '')[-2000:],
+        )
+        return jsonify({
+            'error': 'The agent failed. See the backend log for details.',
+            'answer': '',
+            'trace': result.get('trace') or [],
+        }), 500
+    # Full tool results stay in thesis_rag/agent/run_log.jsonl; the browser gets
+    # tool names, arguments, sizes and errors only.
+    trace = [
+        {key: value for key, value in step.items() if key != 'result'}
+        for step in (result.get('trace') or [])
+        if isinstance(step, dict)
+    ]
     return jsonify({
         'answer': result.get('answer') or '',
-        'trace': result.get('trace') or [],
+        'trace': trace,
         'steps': result.get('steps'),
         'hit_max_steps': result.get('hit_max_steps'),
         'latency_s': result.get('latency_s'),

@@ -93,9 +93,11 @@ def search_thesis(query: str, k: int = 5) -> Dict[str, Any]:
     if k < 1 or k > 8:
         return _fail("k must be from 1 to 8")
     try:
-        from eval.retrievers import CrossEncoderReranker, retrieve
+        # The retriever server keeps the cross-encoder loaded. If it is down,
+        # fetch_passages falls back to in-process retrieval.
+        from retriever_client import fetch_passages
 
-        packed = retrieve(text, "hybrid_rerank", k=k, reranker=CrossEncoderReranker())
+        packed = fetch_passages(text, k=k)
     except Exception as exc:
         return _fail(f"thesis search failed: {exc}")
     passages = []
@@ -249,6 +251,8 @@ def call_tool(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
         return fn(**arguments)
     except TypeError as exc:
         return _fail(f"invalid arguments: {exc}")
+    except Exception as exc:  # one bad tool call should not end the whole run
+        return _fail(f"{name} failed: {type(exc).__name__}: {exc}")
 
 
 def tool_specs() -> list:

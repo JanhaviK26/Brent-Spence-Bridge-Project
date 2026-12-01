@@ -12,6 +12,7 @@ import json
 import logging
 import os
 import subprocess
+import threading
 import time
 import urllib.request
 from typing import Any, Dict, List, Optional
@@ -22,8 +23,12 @@ from triage.paths import OLLAMA_BASE_URL, OLLAMA_CHAT_MODEL, OLLAMA_EMBED_MODEL
 logger = logging.getLogger('triage.agent')
 
 _REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-THESIS_RAG_DIR = os.path.join(_REPO, 'thesis_rag')
-THESIS_RAG_PYTHON = os.path.join(THESIS_RAG_DIR, '.venv', 'bin', 'python')
+# Docker sets both: thesis_rag is mounted at /app/thesis_rag and its Python 3.11
+# venv lives at /opt/thesis-venv. Locally they default to thesis_rag/.venv.
+THESIS_RAG_DIR = os.environ.get('THESIS_RAG_DIR') or os.path.join(_REPO, 'thesis_rag')
+THESIS_RAG_PYTHON = os.environ.get('THESIS_RAG_PYTHON') or os.path.join(
+    THESIS_RAG_DIR, '.venv', 'bin', 'python'
+)
 ANSWER_SCRIPT = os.path.join(THESIS_RAG_DIR, 'agent_once.py')
 PARENTS_JSON = os.path.join(THESIS_RAG_DIR, 'storage', 'parents.json')
 CHROMA_DIR = os.path.join(THESIS_RAG_DIR, 'storage', 'chroma')
@@ -76,60 +81,50 @@ def _retriever_healthy() -> bool:
         return False
 
 
+# Retry a failed start at most this often, so a broken retriever does not
+# spawn a new process (and block) on every chat request.
+_RETRIEVER_RETRY_S = 300
+_retriever_lock = threading.Lock()
+_retriever_proc: Optional[subprocess.Popen] = None
+_retriever_last_try = 0.0
+
+
 def ensure_retriever_server() -> None:
-    """Start the thesis retriever once. Later requests reuse the loaded cross-encoder."""
+    """Start the thesis retriever in the background if it is not running.
+
+    Never blocks the caller. Until the server is healthy, thesis_rag falls back
+    to in-process dense retrieval (see thesis_rag/retriever_client.py).
+    """
+    global _retriever_proc, _retriever_last_try
     if _retriever_healthy():
         return
-    script = os.path.join(THESIS_RAG_DIR, 'retriever_server.py')
-    env = os.environ.copy()
-    env['PYTHONPATH'] = THESIS_RAG_DIR
-    env.setdefault('RETRIEVER', 'hybrid_rerank')
-    env['ANONYMIZED_TELEMETRY'] = 'False'
-    log_path = os.path.join(THESIS_RAG_DIR, 'eval', 'retriever_server.log')
-    os.makedirs(os.path.dirname(log_path), exist_ok=True)
-    log = open(log_path, 'a', encoding='utf-8')
-    subprocess.Popen(
-        [THESIS_RAG_PYTHON, script],
-        cwd=THESIS_RAG_DIR,
-        env=env,
-        stdout=log,
-        stderr=subprocess.STDOUT,
-        start_new_session=True,
-    )
-    for _ in range(90):
-        if _retriever_healthy():
-            logger.info('retriever server ready at %s', _retriever_url())
+    with _retriever_lock:
+        if _retriever_proc is not None and _retriever_proc.poll() is None:
+            return  # still loading the cross-encoder
+        now = time.monotonic()
+        if _retriever_last_try and now - _retriever_last_try < _RETRIEVER_RETRY_S:
             return
-        time.sleep(1)
-    logger.warning(
-        'Cross-encoder retriever did not start. Thesis requests will fall back to dense.'
-    )
-
-
-def fetch_passage_ids(question: str, k: int = 5) -> List[Dict[str, Any]]:
-    """Passage ids from the shared retriever. Empty on failure; the chat still answers."""
-    body = json.dumps({'question': question, 'k': k}).encode('utf-8')
-    req = urllib.request.Request(
-        _retriever_url() + '/retrieve',
-        data=body,
-        headers={'Content-Type': 'application/json'},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            payload = json.loads(resp.read().decode('utf-8') or '{}')
-    except Exception as exc:
-        logger.warning('retriever request failed (%s). Returning no passage ids.', exc)
-        return []
-    ids = []
-    for passage in payload.get('passages') or []:
-        ids.append(
-            {
-                'rank': passage.get('rank'),
-                'parent_id': passage.get('parent_id'),
-                'child_id': passage.get('child_id'),
-            }
-        )
-    return ids
+        _retriever_last_try = now
+        if not os.path.isfile(THESIS_RAG_PYTHON):
+            logger.warning('retriever not started: %s missing', THESIS_RAG_PYTHON)
+            return
+        script = os.path.join(THESIS_RAG_DIR, 'retriever_server.py')
+        env = os.environ.copy()
+        env['PYTHONPATH'] = THESIS_RAG_DIR
+        env.setdefault('RETRIEVER', 'hybrid_rerank')
+        env['ANONYMIZED_TELEMETRY'] = 'False'
+        log_path = os.path.join(THESIS_RAG_DIR, 'eval', 'retriever_server.log')
+        os.makedirs(os.path.dirname(log_path), exist_ok=True)
+        with open(log_path, 'a', encoding='utf-8') as log:
+            _retriever_proc = subprocess.Popen(
+                [THESIS_RAG_PYTHON, script],
+                cwd=THESIS_RAG_DIR,
+                env=env,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                start_new_session=True,
+            )
+        logger.info('retriever server starting (pid %s)', _retriever_proc.pid)
 
 
 def run_triage_chat(
@@ -173,9 +168,6 @@ def run_triage_chat(
             'citations': [],
         }
 
-    ensure_retriever_server()
-    passage_ids = fetch_passage_ids(question, k=5)
-
     missing = _venv_ready()
     if missing:
         return {
@@ -187,6 +179,7 @@ def run_triage_chat(
             'citations': [],
         }
 
+    ensure_retriever_server()
     env = os.environ.copy()
     env['PYTHONPATH'] = THESIS_RAG_DIR
     env.pop('OPENAI_API_KEY', None)
@@ -210,7 +203,7 @@ def run_triage_chat(
             'reason': 'timeout',
             'mode': 'thesis_rag',
             'citations': [],
-            'passage_ids': passage_ids,
+            'passage_ids': [],
         }
 
     raw = (proc.stdout or '').strip()
@@ -221,8 +214,12 @@ def run_triage_chat(
         except json.JSONDecodeError:
             payload = {}
     if proc.returncode != 0 and not payload.get('answer'):
-        err = payload.get('error') or (proc.stderr or 'thesis RAG failed')[-400:]
-        logger.error('thesis RAG failed rc=%s err=%s', proc.returncode, err)
+        logger.error(
+            'thesis RAG failed rc=%s err=%s stderr=%s',
+            proc.returncode, payload.get('error'), (proc.stderr or '')[-2000:],
+        )
+        # Tracebacks stay in the server log, not in the browser.
+        err = 'The thesis chatbot failed. See the backend log for details.'
         return {
             'answer': '',
             'error': err,
@@ -230,7 +227,7 @@ def run_triage_chat(
             'reason': err,
             'mode': 'thesis_rag',
             'citations': [],
-            'passage_ids': passage_ids,
+            'passage_ids': [],
         }
     text = (payload.get('answer') or '').strip()
     return {
@@ -240,7 +237,8 @@ def run_triage_chat(
         'mode': 'thesis_agent',
         'tools': payload.get('tools') or [],
         'trace': payload.get('trace') or [],
-        'passage_ids': passage_ids,
+        # The passages the answer was actually built from.
+        'passage_ids': payload.get('passage_ids') or [],
         'degraded_mode': False,
         'reason': None,
         'ollama_base': OLLAMA_BASE_URL,

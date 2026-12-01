@@ -30,6 +30,11 @@ class AgentState(TypedDict, total=False):
     trace: List[Dict[str, Any]]
     answer: str
     hit_max_steps: bool
+    error: str
+
+
+# run_log.jsonl is renamed to run_log.jsonl.1 past this size.
+_RUN_LOG_MAX_BYTES = 20 * 1024 * 1024
 
 
 def _ollama(messages: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -72,10 +77,14 @@ def _tool_calls(message: Dict[str, Any]) -> List[Dict[str, Any]]:
 def agent_node(state: AgentState) -> Dict[str, Any]:
     started = time.perf_counter()
     steps = int(state.get("steps") or 0) + 1
-    payload = _ollama(state.get("messages") or [])
+    trace = list(state.get("trace") or [])
+    try:
+        payload = _ollama(state.get("messages") or [])
+    except Exception as exc:  # Ollama down, model missing, timeout
+        trace.append({"step": steps, "kind": "model", "error": str(exc)})
+        return {"steps": steps, "trace": trace, "error": f"model call failed: {exc}"}
     message = payload.get("message") or {}
     latency = time.perf_counter() - started
-    trace = list(state.get("trace") or [])
     trace.append(
         {
             "step": steps,
@@ -120,6 +129,8 @@ def tool_node(state: AgentState) -> Dict[str, Any]:
 
 
 def _route(state: AgentState) -> str:
+    if state.get("error"):
+        return "finish"
     if int(state.get("steps") or 0) >= AGENT_MAX_STEPS:
         return "finish"
     message = (state.get("messages") or [])[-1]
@@ -129,10 +140,17 @@ def _route(state: AgentState) -> str:
 
 
 def finish_node(state: AgentState) -> Dict[str, Any]:
+    if state.get("error"):
+        return {"answer": "", "hit_max_steps": False}
     message = (state.get("messages") or [])[-1]
     answer = (message.get("content") or "").strip()
     hit = int(state.get("steps") or 0) >= AGENT_MAX_STEPS and bool(_tool_calls(message))
-    if not answer:
+    if hit:
+        answer = (
+            f"I stopped after {AGENT_MAX_STEPS} steps without reaching an answer. "
+            "Try a narrower question, for example one sensor and one date range."
+        )
+    elif not answer:
         answer = "I don't know."
     return {"answer": answer, "hit_max_steps": hit}
 
@@ -176,9 +194,11 @@ def run_react(question: str) -> Dict[str, Any]:
     )
     total = time.perf_counter() - started
     trace = state.get("trace") or []
+    error = state.get("error")
     result = {
         "question": question,
-        "answer": state.get("answer") or "I don't know.",
+        "answer": "" if error else (state.get("answer") or "I don't know."),
+        "error": error,
         "trace": trace,
         "steps": state.get("steps") or 0,
         "hit_max_steps": bool(state.get("hit_max_steps")),
@@ -193,5 +213,10 @@ def _log(result: Dict[str, Any]) -> None:
     from pathlib import Path
 
     path = Path(__file__).resolve().parent / "run_log.jsonl"
+    try:
+        if path.stat().st_size > _RUN_LOG_MAX_BYTES:
+            path.replace(path.with_name(path.name + ".1"))
+    except FileNotFoundError:
+        pass
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(result, default=str) + "\n")

@@ -1,7 +1,9 @@
 """XGBoost risk level for a strain channel.
 
-The label is a rubric on unexplained anomaly rate (not a feature). Features are
-the other detector columns from results/model_comparison_by_variant.csv.
+The label is a rubric on anomaly_rate and unexplained_rate. Neither column, nor
+anomaly_count (count / scored_windows is anomaly_rate), is a feature: the model
+predicts the rubric level from the other detector columns in
+results/model_comparison_by_variant.csv, so it cannot just copy the rule.
 Scoring a sensor fits on every other sensor (leave-one-sensor-out) so the
 channel being scored is not in the training rows.
 
@@ -52,16 +54,18 @@ def rubric_level(row: Dict[str, str]) -> str:
     return "low"
 
 
+# Columns the rubric label is computed from. Keep them out of features().
+LABEL_COLUMNS = ("anomaly_rate", "unexplained_rate", "anomaly_count")
+
+
 def features(row: Dict[str, str]) -> List[float]:
     during = _f(row, "mse_during_construction")
     outside = _f(row, "mse_outside_construction")
     return [
-        _f(row, "anomaly_rate"),
         _f(row, "recall"),
         during,
         outside,
         during / (outside + 1e-9),
-        math.log1p(_f(row, "anomaly_count")),
         math.log1p(_f(row, "scored_windows")),
         float(_VARIANT_ID.get(row.get("variant") or "", -1)),
     ]
@@ -151,8 +155,6 @@ def score_sensor(
     clf, _y = _fit(train)
     probs = _proba(clf, chosen)
     level = max(LEVELS, key=lambda name: probs[name])
-    if clf is not None and not MODEL_PATH.exists():
-        save_full_model()
     return {
         "sensor": sensor,
         "variant": chosen.get("variant"),

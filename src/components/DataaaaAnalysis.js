@@ -782,10 +782,9 @@ const DataaaaAnalysis = () => {
       const xEnd = Math.max(trainMax, trainMean + 4 * trainStd);
       const meanPlus3Std = trainMean + (3 * trainStd);
       const p98 = [...trainScores].sort((a, b) => a - b)[Math.max(0, Math.min(trainScores.length - 1, Math.floor(0.98 * trainScores.length) - 1))];
-      const baseThreshold = Math.max(p98, meanPlus3Std);
-      const thresholdScale = ae?.threshold_scale ?? 1.15;
-      const scaledThreshold = baseThreshold * thresholdScale;
-      const critical13Threshold = scaledThreshold * 1.4;
+      // The threshold the backend actually flagged with (model fit() rule).
+      // Mean + 3*Std and P98 above are reference lines only.
+      const flagThreshold = Number(ae?.base_threshold ?? ae?.threshold);
       const xVals = [];
       for (let x = xStart; x <= xEnd; x += binWidth) xVals.push(x);
       const gaussianCountScaled = xVals.map((x) => normalPdf(x, trainMean, trainStd) * trainScores.length * binWidth);
@@ -825,22 +824,14 @@ const DataaaaAnalysis = () => {
           name: `P98 (${p98.toFixed(6)})`,
           line: { color: '#8e24aa', width: 2, dash: 'dot' }
         },
-        {
-          x: [scaledThreshold, scaledThreshold],
+        ...(Number.isFinite(flagThreshold) ? [{
+          x: [flagThreshold, flagThreshold],
           y: [0, yMax],
           type: 'scatter',
           mode: 'lines',
-          name: `Scaled threshold (${scaledThreshold.toFixed(6)})`,
-          line: { color: '#ff6f00', width: 2, dash: 'dash' }
-        },
-        {
-          x: [critical13Threshold, critical13Threshold],
-          y: [0, yMax],
-          type: 'scatter',
-          mode: 'lines',
-          name: `1.4x critical (${critical13Threshold.toFixed(6)})`,
-          line: { color: '#d32f2f', width: 2, dash: 'dashdot' }
-        }
+          name: `Anomaly threshold, used for flags (${flagThreshold.toFixed(6)})`,
+          line: { color: '#d32f2f', width: 3, dash: 'solid' }
+        }] : [])
       ];
     })()
     : [];
@@ -861,10 +852,9 @@ const DataaaaAnalysis = () => {
       const meanPlus3Std = refMean + (3 * refStd);
       const refSorted = [...refScores].sort((a, b) => a - b);
       const p98 = refSorted[Math.max(0, Math.min(refSorted.length - 1, Math.floor(0.98 * refSorted.length) - 1))];
-      const baseThreshold = Math.max(p98, meanPlus3Std);
-      const thresholdScale = ae?.threshold_scale ?? 1.15;
-      const scaledThreshold = baseThreshold * thresholdScale;
-      const critical13Threshold = scaledThreshold * 1.4;
+      // The threshold the backend actually flagged with (model fit() rule).
+      // Mean + 3*Std and P98 above are reference lines only.
+      const flagThreshold = Number(ae?.base_threshold ?? ae?.threshold);
       const xVals = [];
       for (let x = xStart; x <= xEnd; x += binWidth) xVals.push(x);
       const gaussianCountScaled = xVals.map((x) => normalPdf(x, refMean, refStd) * testScores.length * binWidth);
@@ -904,22 +894,14 @@ const DataaaaAnalysis = () => {
           name: `P98 (train ref: ${p98.toFixed(6)})`,
           line: { color: '#8e24aa', width: 2, dash: 'dot' }
         },
-        {
-          x: [scaledThreshold, scaledThreshold],
+        ...(Number.isFinite(flagThreshold) ? [{
+          x: [flagThreshold, flagThreshold],
           y: [0, yMax],
           type: 'scatter',
           mode: 'lines',
-          name: `Scaled threshold (${scaledThreshold.toFixed(6)})`,
-          line: { color: '#ff6f00', width: 2, dash: 'dash' }
-        },
-        {
-          x: [critical13Threshold, critical13Threshold],
-          y: [0, yMax],
-          type: 'scatter',
-          mode: 'lines',
-          name: `1.4x critical (${critical13Threshold.toFixed(6)})`,
-          line: { color: '#d32f2f', width: 2, dash: 'dashdot' }
-        }
+          name: `Anomaly threshold, used for flags (${flagThreshold.toFixed(6)})`,
+          line: { color: '#d32f2f', width: 3, dash: 'solid' }
+        }] : [])
       ];
     })()
     : [];
@@ -1692,8 +1674,7 @@ const DataaaaAnalysis = () => {
               </Typography>
               {ae.mode === 'global' && (
                 <Typography variant="body2">
-                  Warning rate (scaled threshold): <strong>{((evalMetrics.test_warning_rate || 0) * 100).toFixed(2)}%</strong>
-                  {' '}| threshold scale: <strong>{ae.threshold_scale != null ? ae.threshold_scale.toFixed(2) : '1.15'}</strong>
+                  Anomaly threshold (used for flags): <strong>{Number.isFinite(Number(ae.base_threshold)) ? Number(ae.base_threshold).toFixed(6) : 'N/A'}</strong>
                 </Typography>
               )}
               {ae.mode === 'global' && (

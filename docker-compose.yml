@@ -34,7 +34,8 @@ services:
       - PUBLIC_DIR=/app/public
       # Reach the compose `ollama` service by name (same Docker network).
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
-      - OLLAMA_CHAT_MODEL=${OLLAMA_CHAT_MODEL:-llama3.1}
+      # One chat model for the health check, the thesis answer, and the ReAct agent.
+      - OLLAMA_CHAT_MODEL=${OLLAMA_CHAT_MODEL:-llama3.2:3b}
       - OLLAMA_EMBED_MODEL=${OLLAMA_EMBED_MODEL:-nomic-embed-text}
       - CONTACT_TO_EMAIL=brentspenceucii@gmail.com
       - CONTACT_SMTP_USER=brentspenceucii@gmail.com
@@ -43,6 +44,10 @@ services:
       # Optional: Gmail App Password for direct SMTP. If empty, FormSubmit fallback is used.
       - CONTACT_SMTP_PASSWORD=${CONTACT_SMTP_PASSWORD:-}
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      # Thesis chatbot runs in its own Python 3.11 venv built into the image.
+      - THESIS_RAG_DIR=/app/thesis_rag
+      - THESIS_RAG_PYTHON=/opt/thesis-venv/bin/python
+      - HF_HOME=/root/.cache/huggingface
     ports:
       - "5001:5001"
     extra_hosts:
@@ -59,6 +64,11 @@ services:
       - ./backend:/app/backend
       - ./results:/app/results
       - ./public:/app/public
+      # Code and the built index (storage/). Build the index on the host first:
+      #   cd thesis_rag && python ingest.py
+      - ./thesis_rag:/app/thesis_rag
+      # Cross-encoder weights, downloaded once.
+      - hf_cache:/root/.cache/huggingface
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health', timeout=10)\""]
       interval: 15s
@@ -90,7 +100,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # Local LLM for the chatbot (llama3.1). Pull models once (Docker DNS to
+  # Local LLM for the chatbot (llama3.2:3b). Pull models once (Docker DNS to
   # registry.ollama.ai often breaks on this host — use host network + host DNS):
   #   docker stop brent-ollama
   #   REG_IP=$(getent ahostsv4 registry.ollama.ai | awk '{print $1; exit}')
@@ -98,7 +108,7 @@ services:
   #     --add-host "registry.ollama.ai:$REG_IP" \
   #     -v brent-spence-project-master_ollama_data:/root/.ollama ollama/ollama:latest
   #   docker exec ollama-pull-tmp ollama pull nomic-embed-text
-  #   docker exec ollama-pull-tmp ollama pull llama3.1
+  #   docker exec ollama-pull-tmp ollama pull llama3.2:3b
   #   docker rm -f ollama-pull-tmp && docker start brent-ollama
   ollama:
     image: ollama/ollama:latest
@@ -115,3 +125,4 @@ services:
 volumes:
   db_data_80:
   ollama_data:
+  hf_cache:

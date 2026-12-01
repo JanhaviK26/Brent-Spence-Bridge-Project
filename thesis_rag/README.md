@@ -120,7 +120,7 @@ The ReAct agent answers from saved detector outputs and the thesis index. It doe
 
 ```
 question
-  -> LangGraph agent node (qwen2.5:7b, temperature 0, native tool calls)
+  -> LangGraph agent node (AGENT_MODEL, defaults to the chat model; temperature 0, native tool calls)
   -> tool node
        list_sensors
        get_readings
