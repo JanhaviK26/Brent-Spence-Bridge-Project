@@ -57,8 +57,15 @@ docker compose up --build
 
 nginx serves the built site on `127.0.0.1:3001` and forwards `/api/` to Flask. Apache proxies the public site to that port. Flask also listens on `127.0.0.1:5001` for `npm start`. `restart_services.sh` builds the site and restarts both containers.
 
-## Tests
+## Layout
 
-```bash
-python -m pytest tests -q
-```
+| Path | Contents |
+|---|---|
+| `src/` | React page (`DataaaaAnalysis.js`) and its layout |
+| `backend/app.py` | The four Flask routes |
+| `backend/model/` | Feedforward and LSTM autoencoders |
+| `backend/etl/` | CSV discovery and column mapping |
+| `data/` | Sensor CSVs |
+| `results/` | Model comparison tables read by `thesis_rag/` |
+| `thesis_rag/` | Standalone thesis chatbot |
+| `docker-compose.yml`, `Dockerfile.backend`, `nginx.conf` | Deployment |

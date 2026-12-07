@@ -1,95 +1,33 @@
-# Dependencies
+# Dependencies and virtual environments
 node_modules/
+.venv/
 venv/
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-.Python
-env/
-pip-log.txt
-pip-delete-this-directory.txt
 
-# Environment variables
+# Secrets and local settings
 .env
 .env.*
-!.env.example
 
-# IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# Build output
+build/
 
 # Logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
-# Build outputs
-build/
-dist/
-*.egg-info/
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
 
-# Database
-*.db
-*.sqlite3
-*.bin
+# Assistant tool folders
+.claude/
+.ua/
+.rederive/
 
-# Local Python / RAG
-.venv/
-mlruns/
-thesis_rag/.venv/
+# Thesis chatbot: generated index, run logs and source documents
 thesis_rag/storage/chroma/
-thesis_rag/__pycache__/
-
-# Generated analysis artifacts (too large for GitHub)
-results/b27_jobs/
-results/b27_artifacts/
-results/shm_runs/
-results/shm_latest.json
-thesis_rag/agent/run_log.jsonl
-thesis_rag/eval/results/
 thesis_rag/storage/experiments/
-results/b27_lstm_graphs/
-results/b27_lstm_graphs_48/
-results/b27_lstm_graphs_events/
-results/b27_lstm_graphs_15sigma_events/
-results/b27_no_holdout_5sigma/
-
-# Kept on this machine, not published
-/Dockerfile
-/shm/models/baselines.py
-/shm/models/multi_sensor.py
-/shm/models/__init__.py
-/shm/pipeline.py
-/shm/tune.py
-/shm/interpret.py
-/shm/serving/api.py
-/backend/analysis/regime_adaptation.py
-/backend/analysis/b27_regime_service.py
-/backend/analysis/b27_regime_jobs.py
-/backend/analysis/b27_regime_rolling_service.py
-/backend/analysis/b27_regime_rolling_jobs.py
-/src/components/B27RegimeAdaptation.js
-/src/components/B27RegimeRolling.js
-/src/components/Results.js
-/scripts/compare_threshold_methods.py
-/scripts/export_b27_rolling_lstm_graphs.py
-/scripts/plot_b27_lstm_pearson_heatmap.py
-
-# Temporary files
-*.tmp
-*.temp
+thesis_rag/eval/results/
+thesis_rag/agent/run_log.jsonl
 uploads/
