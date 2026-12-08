@@ -22,15 +22,7 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000). Flask listens on port 5001. The React dev server sends `/api` there.
 
-## Data
 
-CSVs are in `data/`. The page lists the files registered in `backend/etl/data_paths.py`:
-
-- B27 training file
-- U.S. Grant `endpier1/dataaaa1.csv`
-- `train 2/dataaaa1.csv`
-- `endpier1/IrontonNew_Pier2.csv`
-- CR1000XE tables for the pylons and the superstructure
 
 ## API
 
